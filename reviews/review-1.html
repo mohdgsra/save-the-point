@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة الامتحان الأول – الرياضيات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* calm, eye-friendly palette */
+  --bg:#eaf0f6; --ink:#24324d; --paper:#fffdf8; --muted:#6b7a96;
+  --c1:#3d7cc9; --c1s:#e5effa; --c1d:#2c5f9e;
+  --c2:#2f9c7a; --c2s:#e2f4ed; --c2d:#21775d;
+  --c3:#7a64c8; --c3s:#efebfa; --c3d:#5b47a6;
+  --acc:var(--c1); --accs:var(--c1s); --accd:var(--c1d);
+  --coral:#ef8a62; --sun:#f3bf4b; --pen:#1f8a5b;
+  --font:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{font-family:var(--font);background:#d9e2ec;color:var(--ink)}
+button{font-family:inherit;cursor:pointer;border:none}
+
+/* ---------- fixed laptop canvas, scaled to fit the screen ---------- */
+#stage{position:fixed;left:50%;top:50%;width:1366px;height:768px;transform-origin:center center;overflow:hidden;overflow:clip;background:var(--bg)}
+#stage::before{content:"";position:absolute;inset:0;opacity:.28;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='none' stroke='%23c6d3e2' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='40' cy='45' r='16'/%3E%3Ccircle cx='58' cy='45' r='16'/%3E%3Cpath d='M150 30v26M137 43h26M120 150h26M178 120l18 18M196 120l-18 18M40 170h24M40 180h24'/%3E%3Cpath d='M150 175 q8-14 16 0 q8 14 16 0'/%3E%3C/g%3E%3C/svg%3E");}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 8% 0%,rgba(61,124,201,.14),transparent 35%),radial-gradient(circle at 100% 100%,rgba(239,138,98,.12),transparent 38%)}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;z-index:1;overflow:hidden;overflow:clip}
+.screen.active{display:flex;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-8px)}}
+
+.m{unicode-bidi:isolate;direction:rtl;white-space:nowrap;font-weight:700}
+.pw{unicode-bidi:isolate;direction:rtl;white-space:nowrap}
+.m sup,.pw sup{font-size:.62em;position:relative;top:-.15em}
+.root{display:inline-flex;align-items:stretch;direction:rtl;unicode-bidi:isolate;font-weight:700}
+.root .rad{display:inline-block;transform:scaleX(-1);font-size:1.15em;line-height:1;margin-left:-.12em}
+.root .rv{border-top:3px solid currentColor;padding:0 .15em;margin-top:.12em;line-height:1.15}
+
+/* ---------- HOME ---------- */
+#home{align-items:center;justify-content:center;padding:24px}
+.home-wrap{width:1180px;text-align:center}
+.home-badge{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--muted);padding:6px 22px;border-radius:99px;font-size:18px;font-weight:700;box-shadow:0 4px 14px rgba(36,50,77,.08)}
+.hero{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:14px}
+.hero svg{width:120px;height:120px;animation:float 4s ease-in-out infinite}
+.hero svg:last-child{animation-delay:-2s}
+.home-title{font-size:70px;font-weight:900;line-height:1.2;color:var(--ink)}
+.home-title .t{background:linear-gradient(90deg,#3d7cc9,#7a64c8 55%,#ef8a62);-webkit-background-clip:text;background-clip:text;color:transparent}
+.home-sub{font-size:28px;color:var(--muted);font-weight:700;margin-top:4px}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:30px}
+.mode{background:#fff;border-radius:28px;padding:0 0 20px;text-align:center;overflow:hidden;box-shadow:0 12px 28px rgba(36,50,77,.12);transition:transform .2s, box-shadow .2s;border:3px solid transparent}
+.mode:hover{transform:translateY(-6px);box-shadow:0 20px 38px rgba(36,50,77,.18)}
+.mode .art{height:150px;display:flex;align-items:center;justify-content:center}
+.mode .art svg{height:132px;width:auto}
+.mode .nm{font-size:25px;font-weight:900;display:block;margin-top:10px;color:var(--ink)}
+.mode .ds{font-size:19px;color:var(--muted);display:block;font-weight:700}
+.mode .ct{display:inline-block;margin-top:10px;border-radius:99px;padding:3px 18px;font-size:17px;font-weight:800;color:#fff}
+.mode.m1 .art{background:linear-gradient(160deg,#e5effa,#cfe1f6)} .mode.m1 .ct{background:var(--c1)} .mode.m1:hover{border-color:var(--c1)}
+.mode.m2 .art{background:linear-gradient(160deg,#e2f4ed,#c9eadd)} .mode.m2 .ct{background:var(--c2)} .mode.m2:hover{border-color:var(--c2)}
+.mode.m3 .art{background:linear-gradient(160deg,#efebfa,#ddd5f4)} .mode.m3 .ct{background:var(--c3)} .mode.m3:hover{border-color:var(--c3)}
+.homeRow{display:flex;gap:16px;justify-content:center;margin-top:26px}
+.howbtn{background:#fff;color:var(--ink);font-size:21px;font-weight:800;padding:9px 28px;border-radius:99px;box-shadow:0 6px 16px rgba(36,50,77,.1);transition:.2s}
+.howbtn:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(36,50,77,.15)}
+.credits{margin-top:22px;font-size:15px;color:var(--muted);line-height:1.9}
+.credits b{color:var(--ink);font-weight:800}
+
+/* ---------- QUESTION SCREEN ---------- */
+#quiz{padding:12px 18px;gap:10px}
+.topbar{display:flex;align-items:center;gap:10px;height:46px}
+.chip{background:#fff;color:var(--ink);border-radius:14px;padding:4px 14px;font-size:20px;font-weight:800;white-space:nowrap;box-shadow:0 3px 10px rgba(36,50,77,.08)}
+.chip.src{background:var(--acc);color:#fff}
+.chip.train{background:linear-gradient(90deg,#f3a35a,#ef8a62);color:#fff}
+.homeb,.fsb{background:#fff;color:var(--ink);border-radius:14px;padding:4px 14px;font-size:20px;font-weight:800;white-space:nowrap;box-shadow:0 3px 10px rgba(36,50,77,.08)}
+.homeb:hover,.fsb:hover{background:#f4f7fb}
+.spacer{flex:1}
+.prog{background:#fff;border-radius:14px;padding:4px 14px;font-weight:900;font-size:20px;color:var(--accd);box-shadow:0 3px 10px rgba(36,50,77,.08)}
+.timer{display:flex;align-items:center;gap:6px;background:#fff;border-radius:14px;padding:4px 8px;font-size:19px;box-shadow:0 3px 10px rgba(36,50,77,.08)}
+.timer .tv{font-size:25px;font-weight:900;min-width:68px;text-align:center;direction:ltr;color:var(--ink)}
+.timer.warn .tv{color:#d98a00}.timer.end .tv{color:#d9534f;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.35}}
+.timer button{background:#eef2f8;color:var(--ink);border-radius:10px;font-size:17px;padding:1px 9px;font-weight:800}
+.timer button:hover{background:#dfe6f1}
+
+.card{flex:1;min-height:0;background:var(--paper);border-radius:26px;box-shadow:0 14px 34px rgba(36,50,77,.14);display:flex;overflow:hidden;position:relative}
+.card::before{content:"";position:absolute;top:0;right:0;left:0;height:8px;background:linear-gradient(90deg,var(--acc),var(--coral));z-index:2}
+.card-scroll{flex:1;overflow:auto;padding:18px 30px 16px 26px;min-width:0}
+.aside{width:236px;flex-shrink:0;background:linear-gradient(180deg,var(--accs),#fff 85%);border-right:2px dashed rgba(36,50,77,.08);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px 14px;text-align:center}
+.aside .ill{width:196px;height:196px;filter:drop-shadow(0 8px 12px rgba(36,50,77,.12));animation:float 5s ease-in-out infinite}
+.aside .ill svg{width:100%;height:100%}
+.aside .skill{background:#fff;color:var(--accd);border-radius:16px;padding:6px 12px;font-size:17px;font-weight:800;line-height:1.5;box-shadow:0 3px 10px rgba(36,50,77,.08)}
+.aside .simtag{display:block;color:#b4561f;background:#fff1e8;border:2px dashed #f0a47c;border-radius:14px;padding:4px 10px;font-size:15px;font-weight:800;line-height:1.5}
+.qhead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.qnum{font-size:30px;font-weight:900;color:var(--accd);background:var(--accs);border-radius:16px;padding:0 18px}
+
+/* question body – everything scales with --k so it always fits */
+#qtext{font-size:calc(var(--k,1) * 32px);font-weight:700;line-height:1.6;color:var(--ink)}
+.lead{text-align:right;margin-bottom:.25em}
+.lead b{color:var(--accd)}
+.cols2{display:grid;grid-template-columns:1fr 1fr;margin-top:.2em}
+.cols2>div{padding:0 .7em}
+.cols2>div:first-child{border-left:3px dashed #cfd8e6}
+.stmt{min-height:1.6em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.35em 1.2em;margin-top:.2em}
+.grid1{display:flex;flex-direction:column;gap:.35em;margin-top:.2em}
+.item{padding:.15em .3em}
+.bul::before{content:"◆";color:var(--coral);font-size:.55em;margin-left:.6em;vertical-align:middle}
+table.wt{width:100%;border-collapse:separate;border-spacing:0;margin-top:.25em;table-layout:fixed;border:2.5px solid #b9c6da;border-radius:16px;overflow:hidden;background:#fff}
+table.wt td{border-left:2px solid #d6dfeb;border-bottom:2px solid #d6dfeb;padding:.15em .45em;vertical-align:top;text-align:right;font-weight:700}
+table.wt tr td:last-child{border-left:none}
+table.wt tr:last-child td{border-bottom:none}
+table.wt.center td{text-align:center;vertical-align:middle}
+table.wt.center tr:first-child td{background:var(--accs)}
+.steps4{display:flex;flex-direction:column;gap:.25em;margin-top:.15em}
+.st{display:flex;align-items:stretch;border:2px solid #d6dfeb;border-radius:14px;background:#fff;overflow:hidden}
+.stl{width:6.2em;white-space:nowrap;flex-shrink:0;background:var(--accs);color:var(--accd);font-weight:900;display:flex;align-items:center;gap:.25em;padding:0 .4em;font-size:.85em}
+.stl b{background:var(--acc);color:#fff;border-radius:50%;width:1.5em;height:1.5em;display:inline-flex;align-items:center;justify-content:center;font-size:.8em}
+.stc{flex:1;padding:.1em .6em;font-size:.82em;min-height:1.7em}
+.work{min-height:3.2em;padding:.15em .2em}
+.why{font-size:.6em;color:#5b7a6b;font-weight:600;line-height:1.5}
+.slot{display:inline-block;min-width:2.4em;border-bottom:3px dotted #a9b6cc;text-align:center;padding:0 .25em;line-height:1.35;vertical-align:baseline}
+.vbox{display:flex;align-items:center;justify-content:center;gap:1.2em}
+.vbox svg{width:9.5em;height:auto}
+.qvenn svg{width:11em;height:auto}
+.pl{color:var(--accd);font-weight:900;margin-left:.3em}
+
+/* answers ("pen" ink) hidden until the teacher reveals them, space stays reserved */
+.sa{visibility:hidden;color:var(--pen)}
+.revealed .sa{visibility:visible;animation:pen .45s both}
+.revealed .slot{border-bottom-color:transparent;background:#e3f4ea;border-radius:10px}
+@keyframes pen{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+.note{margin-top:.35em;background:#eef3fb;border-right:6px solid var(--c1);border-radius:10px;padding:.2em .7em;font-size:.58em;color:#2c3d63;font-weight:700}
+.final{display:inline-block;margin-top:.2em;background:var(--pen);color:#fff;border-radius:12px;padding:0 .6em}
+.revealed .final{color:#fff}
+
+.hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(1060px,90%);background:#fff8e3;border:2px solid #f3cf75;border-radius:18px;
+  padding:8px 18px;font-size:23px;font-weight:700;color:#7a5a08;display:none;box-shadow:0 10px 24px rgba(36,50,77,.15);z-index:3}
+.hint.show{display:block;animation:fade .3s}
+
+.controls{display:flex;gap:12px;align-items:stretch;height:60px}
+.cb{border-radius:18px;font-size:23px;font-weight:800;padding:0 22px;color:#fff;box-shadow:0 5px 0 rgba(36,50,77,.18);transition:transform .1s, filter .2s;display:flex;align-items:center;gap:8px;justify-content:center;white-space:nowrap}
+.cb:hover{filter:brightness(1.06)}
+.cb:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(36,50,77,.18)}
+.cb:disabled{opacity:.4;cursor:default;filter:none}
+.b-nav{background:#fff;color:var(--ink);min-width:150px}
+.b-hint{background:var(--sun);color:#5a4100}
+.b-sol{background:var(--c2)}
+.b-sol.hide{background:#8592ab}
+.b-sim{background:var(--coral)}
+.b-back{background:var(--c3)}
+.b-rand{background:#d9668f}
+.grow{flex:1}
+
+.toast{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:5px 22px;border-radius:99px;font-weight:800;font-size:21px;box-shadow:0 8px 20px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .4s;z-index:20}
+.toast.show{opacity:1}
+
+.modal{position:absolute;inset:0;background:rgba(36,50,77,.45);display:none;align-items:center;justify-content:center;z-index:30;padding:20px}
+.modal.show{display:flex;animation:fade .25s}
+.mbox{background:#fff;border-radius:24px;width:920px;max-height:720px;overflow:auto;padding:28px 34px;box-shadow:0 20px 40px rgba(0,0,0,.2)}
+.mbox h2{font-size:32px;margin-bottom:12px;color:var(--c1d)}
+.mbox ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.mbox li{font-size:20px;background:#f4f7fb;border-radius:14px;padding:6px 14px;line-height:1.6}
+.mbox .close{margin-top:14px;background:var(--c1);color:#fff;font-size:22px;font-weight:800;padding:8px 30px;border-radius:14px}
+.kbd{display:inline-block;background:var(--ink);color:#fff;border-radius:6px;padding:0 8px;font-size:.85em;margin:0 2px}
+
+/* ================= QUICK CHALLENGE ================= */
+.mode.m4 .art{background:linear-gradient(160deg,#fff1e8,#fddcc8)} .mode.m4 .ct{background:var(--coral)} .mode.m4:hover{border-color:var(--coral)}
+.qs-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 60px}
+.qs-head{display:flex;align-items:center;gap:22px}
+.qs-ill svg{width:110px;height:110px;animation:float 4s ease-in-out infinite}
+.qs-head h1{font-size:52px;font-weight:900;color:var(--ink);line-height:1.2}
+.qs-head h1 span{background:linear-gradient(90deg,#ef8a62,#d9668f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.qs-head p{font-size:22px;color:var(--muted);font-weight:700}
+.qs-step{width:960px;background:#fff;border-radius:24px;padding:16px 24px;box-shadow:0 10px 26px rgba(36,50,77,.1);display:flex;align-items:center;gap:22px}
+.qs-lab{font-size:25px;font-weight:900;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:10px;min-width:220px}
+.qs-lab b{background:var(--coral);color:#fff;border-radius:50%;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;font-size:22px}
+.classes{display:flex;gap:14px;flex:1}
+.clsb{flex:1;background:#f4f7fb;border:3px solid #dbe3ee;border-radius:18px;font-size:32px;font-weight:900;color:var(--ink);padding:8px 0;transition:.15s}
+.clsb:hover{border-color:var(--coral);transform:translateY(-2px)}
+.clsb.on{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 6px 14px rgba(239,138,98,.35)}
+.mems{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.mem{min-width:0;font-family:inherit;font-size:21px;font-weight:800;color:var(--ink);border:3px solid #dbe3ee;border-radius:14px;padding:6px 10px;background:#f9fbfd;outline:none;direction:rtl}
+.mem:focus{border-color:var(--coral);background:#fff}
+#stName{flex:1;font-family:inherit;font-size:30px;font-weight:800;color:var(--ink);border:3px solid #dbe3ee;border-radius:18px;padding:6px 18px;background:#f9fbfd;outline:none;direction:rtl}
+#stName:focus{border-color:var(--coral);background:#fff}
+.qs-msg{height:30px;font-size:21px;font-weight:800;color:#c0582f}
+.b-go{background:linear-gradient(90deg,#ef8a62,#d9668f);font-size:30px;padding:0 54px;height:70px;border-radius:22px}
+.qs-rules{font-size:18px;color:var(--muted);font-weight:700}
+.qtime{white-space:nowrap;display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:4px 10px;font-size:19px;font-weight:800;box-shadow:0 3px 10px rgba(36,50,77,.08)}
+.qtime input{width:58px;font-family:inherit;font-size:20px;font-weight:900;text-align:center;border:2px solid #dbe3ee;border-radius:10px;padding:0 4px;color:var(--ink);background:#f9fbfd;-moz-appearance:textfield}
+.qtime input::-webkit-inner-spin-button,.qtime input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.qtime button{background:#eef2f8;color:var(--ink);border-radius:10px;font-size:18px;padding:0 10px;font-weight:900}
+
+/* play */
+#qplay{padding:12px 18px;gap:10px}
+.qpt{display:flex;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:2px 18px;box-shadow:0 3px 10px rgba(36,50,77,.08)}
+.qpt .tv{font-size:34px;font-weight:900;color:var(--ink);direction:ltr;min-width:82px;text-align:center}
+.qpt.warn .tv{color:#d9534f;animation:blink 1s infinite}
+.tbar{height:12px;background:#dbe3ee;border-radius:99px;overflow:hidden}
+.tbar div{height:100%;width:100%;background:linear-gradient(90deg,#2f9c7a,#3d7cc9);border-radius:99px;transition:width 1s linear}
+.tbar.warn div{background:linear-gradient(90deg,#ef8a62,#d9534f)}
+.dots{display:flex;gap:6px;align-items:center}
+.dots i{width:16px;height:16px;border-radius:50%;background:#dbe3ee;display:block}
+.dots i.done{background:var(--c1)}
+.dots i.now{background:var(--coral);transform:scale(1.3)}
+.qp-card{display:block}
+.qp-row{flex:1;min-height:0;display:flex;gap:12px}
+.qp-row .qp-card{flex:1;min-width:0}
+.qp-side{width:275px;flex-shrink:0;background:#fff;border-radius:22px;box-shadow:0 10px 26px rgba(36,50,77,.1);padding:14px 14px;display:flex;flex-direction:column;gap:8px;overflow:hidden;border-top:8px solid var(--coral)}
+.qp-side:empty{display:none}
+.qp-side .sg{font-size:24px;font-weight:900;color:var(--ink);text-align:center;line-height:1.3}
+.qp-side .sc{font-size:16px;font-weight:800;color:var(--muted);text-align:center;margin-top:-4px}
+.qp-side .sl{display:flex;flex-direction:column;gap:6px;overflow:auto;margin-top:4px}
+.qp-side .sm{background:#fff6f0;border:2px solid #f6d3c0;border-radius:12px;padding:5px 10px;font-size:17px;font-weight:800;color:var(--ink);line-height:1.4;display:flex;gap:8px;align-items:center}
+.qp-side .sm b{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--coral);color:#fff;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.qp-side .si{font-size:56px;text-align:center;line-height:1}
+.qp-inner{position:absolute;inset:8px 0 0 0;padding:20px 40px 22px;display:flex;flex-direction:column;overflow:hidden}
+.qp-num{align-self:flex-start;font-size:26px;font-weight:900;color:#b4561f;background:#fff1e8;border-radius:14px;padding:0 16px;margin-bottom:8px}
+.qp-q{font-size:calc(var(--qk,1) * 38px);font-weight:800;line-height:1.65;color:var(--ink);min-height:2em}
+.qp-opts{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-content:center}
+.opt{display:flex;align-items:center;gap:16px;background:#fff;border:3px solid #d6dfeb;border-radius:22px;padding:10px 18px;font-size:calc(var(--qk,1) * 34px);font-weight:800;color:var(--ink);text-align:right;min-height:84px;box-shadow:0 4px 0 #d6dfeb;transition:.12s}
+.qp-opts:not(.nohover) .opt:hover{background:#f7f9fc}
+.opt:focus{outline:none}
+@media (hover:none){.qp-opts .opt:hover{background:#fff}}
+.opt .ol{flex-shrink:0;width:48px;height:48px;border-radius:14px;background:var(--c1s);color:var(--c1d);display:inline-flex;align-items:center;justify-content:center;font-size:24px;font-weight:900}
+.opt:disabled{cursor:default}
+.opt.right{background:#e3f4ea;border-color:#2f9c7a;box-shadow:0 4px 0 #2f9c7a}
+.opt.right .ol{background:#2f9c7a;color:#fff}
+.opt.wrong{background:#fde8e8;border-color:#e5676b;box-shadow:0 4px 0 #e5676b}
+.opt.wrong .ol{background:#e5676b;color:#fff}
+.opt.dim{opacity:.45}
+.qfb{flex-shrink:0;margin-top:14px;border-radius:20px;padding:10px 18px;display:flex;align-items:center;gap:16px;animation:fade .3s ease}
+.qfb.ok{background:#e3f4ea;border:3px solid #9fd8bb}
+.qfb.bad{background:#fff1e8;border:3px solid #f0a47c}
+.qfb-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.qfb-v{font-size:calc(var(--qk,1) * 30px);font-weight:900;color:#1f6f4a}
+.qfb.bad .qfb-v{color:#c0392b}
+.qfb-a{font-size:calc(var(--qk,1) * 25px);font-weight:900;color:var(--ink)}
+.qfb-a span{color:#1f8a5b}
+.qfb-e{font-size:calc(var(--qk,1) * 22px);font-weight:700;color:#34425f;line-height:1.6}
+.qfb-n{font-size:calc(var(--qk,1) * 19px);font-weight:800;color:#a24a1f}
+.qfb-next{background:var(--c1);height:64px;font-size:26px;padding:0 30px;flex-shrink:0}
+.opt.pick{background:#eef2f8;transform:translateY(3px);box-shadow:0 1px 0 #d6dfeb}
+.qp-foot{text-align:center;font-size:18px;color:var(--muted);font-weight:700}
+
+/* result */
+#qresult{padding:14px 18px;gap:12px}
+.res{flex:1;min-height:0;display:flex;gap:16px}
+.box{background:var(--paper);border-radius:26px;box-shadow:0 14px 34px rgba(36,50,77,.14);position:relative;overflow:hidden}
+.box::before{content:"";position:absolute;top:0;right:0;left:0;height:8px;background:linear-gradient(90deg,var(--coral),#d9668f)}
+.res-side{width:430px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;padding:22px 20px 16px;text-align:center;gap:6px}
+.ring{position:relative;width:196px;height:196px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .gnum{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .gnum b{font-size:64px;font-weight:900;line-height:1;color:var(--ink)}
+.ring .gnum span{font-size:20px;font-weight:800;color:var(--muted)}
+.stars{font-size:32px;letter-spacing:4px}
+.stars .off{filter:grayscale(1);opacity:.3}
+.r-title{font-size:30px;font-weight:900;color:var(--ink);line-height:1.3}
+.r-exam{background:#fff1e8;border:2px dashed #f0a47c;border-radius:16px;padding:6px 14px;font-size:21px;font-weight:800;color:#8a3f17;line-height:1.5}
+.r-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:4px}
+.r-stats div{background:#f4f7fb;border-radius:14px;padding:4px 6px;font-size:16px;font-weight:700;color:var(--muted)}
+.r-stats div b{display:block;font-size:22px;color:var(--ink)}
+.res-main{flex:1;min-width:0;display:flex;flex-direction:column;padding:22px 24px 14px}
+.r-msg{font-size:22px;font-weight:700;color:var(--ink);line-height:1.6}
+.r-skills{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:18px;font-weight:800;color:var(--muted)}
+.r-skills span{background:#fff1e8;color:#a24a1f;border-radius:99px;padding:2px 12px;font-size:16px}
+.r-skills.allgood span{background:#e3f4ea;color:#1f8a5b}
+.r-mem{font-size:17px;font-weight:700;color:var(--muted);margin:-4px 0 6px}
+.res-main h3{font-size:22px;font-weight:900;color:var(--c1d);margin:10px 0 6px}
+.r-list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-left:6px}
+.rvw{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid #d6dfeb;border-right:8px solid #2f9c7a;border-radius:14px;padding:6px 12px;font-size:18px;font-weight:700;line-height:1.6}
+.rvw.bad{border-right-color:#e5676b}
+.rvw .rn{flex-shrink:0;width:32px;height:32px;border-radius:50%;background:#e3f4ea;color:#1f8a5b;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;margin-top:2px}
+.rvw.bad .rn{background:#fde8e8;color:#c94448}
+.rvw .rq > span{width:140px!important}
+.rvw .rq{flex:1;min-width:0}
+.rvw .ra{display:flex;gap:14px;flex-wrap:wrap;margin-top:2px;font-size:17px}
+.rvw .ra .y{color:#c94448}.rvw.ok .ra .y{color:#1f8a5b}
+.rvw .ra .c{color:#1f8a5b}
+.b-board{background:linear-gradient(90deg,#f3bf4b,#ef8a62);color:#4a2a00}
+.b-new{background:var(--c1)}
+.confetti{position:absolute;top:-30px;font-size:26px;z-index:40;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(840px) rotate(540deg);opacity:.9}}
+
+/* honor board */
+#qboard{padding:12px 18px;gap:10px}
+.bd-title{font-size:34px;font-weight:900;color:var(--ink)}
+.tabs{display:flex;gap:12px;justify-content:center}
+.tab{background:#fff;border:3px solid transparent;border-radius:16px;font-size:26px;font-weight:900;color:var(--ink);padding:4px 34px;box-shadow:0 3px 10px rgba(36,50,77,.08)}
+.tab.on{background:linear-gradient(90deg,#f3bf4b,#ef8a62);color:#4a2a00}
+.tab small{font-size:15px;font-weight:800;opacity:.75;margin-right:6px}
+.bd-inner{position:absolute;inset:8px 0 0 0;padding:16px 30px;overflow:auto}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:18px;margin-bottom:12px}
+.pod{width:230px;text-align:center;border-radius:20px 20px 12px 12px;padding:10px 8px;color:#fff}
+.pod .md{font-size:42px;line-height:1}
+.pod .nm{font-size:22px;font-weight:900;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pod .mm{font-size:14px;font-weight:700;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bmm{font-size:14px;font-weight:700;color:var(--muted)}
+.pod .gr{font-size:28px;font-weight:900}
+.pod .gr small{font-size:15px;opacity:.85}
+.pod.p1{background:linear-gradient(180deg,#f3bf4b,#e3a12a);height:178px}
+.pod.p2{background:linear-gradient(180deg,#a9b6c8,#8796ad);height:152px}
+.pod.p3{background:linear-gradient(180deg,#e0a27a,#c27c52);height:140px}
+table.bd{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:21px}
+table.bd th{color:var(--muted);font-weight:800;font-size:17px;padding:0 10px;text-align:right}
+table.bd td{background:#fff;padding:6px 10px;font-weight:800;color:var(--ink)}
+table.bd td:first-child{border-radius:0 12px 12px 0;width:70px;text-align:center}
+table.bd td:last-child{border-radius:12px 0 0 12px}
+.bd-empty{text-align:center;font-size:26px;font-weight:800;color:var(--muted);margin-top:120px;line-height:1.8}
+
+/* ---- quick challenge v2: classes, groups, names ---- */
+.qs2{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:6px 18px 14px}
+.qs-head2{display:flex;align-items:center;justify-content:center;gap:16px}
+.qs-head2 .qs-ill svg{width:74px;height:74px}
+.qs-head2 h1{font-size:40px;font-weight:900;color:var(--ink);line-height:1.15}
+.qs-head2 h1 span{background:linear-gradient(90deg,#ef8a62,#d9668f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.qs-head2 p{font-size:18px;color:var(--muted);font-weight:700}
+.qs-row{display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:0 8px 20px rgba(36,50,77,.08)}
+.qs-row .qs-lab{min-width:0;font-size:22px}
+.qs-row .qs-lab b{width:36px;height:36px;font-size:19px}
+.qs-row .classes{flex:1.4}
+.clsb{font-size:26px;padding:2px 0;line-height:1.3}
+.clsb small{display:block;font-size:13px;font-weight:700;opacity:.75}
+.modes2{display:flex;gap:6px;background:#eef2f8;border-radius:16px;padding:4px}
+.modes2 button{font-size:21px;font-weight:900;color:var(--muted);background:transparent;border-radius:12px;padding:6px 18px}
+.modes2 button.on{background:#fff;color:var(--ink);box-shadow:0 3px 8px rgba(36,50,77,.12)}
+.qs-panel{flex:1;min-height:0;background:#fff;border-radius:22px;box-shadow:0 10px 26px rgba(36,50,77,.1);padding:14px 18px;overflow:auto}
+.qs-empty{text-align:center;font-size:26px;font-weight:800;color:var(--muted);margin-top:90px;line-height:1.8}
+.qs-sub{font-size:22px;font-weight:900;color:var(--ink);margin-bottom:8px}
+.names{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.nmb{background:#f4f7fb;border:2px solid #dbe3ee;border-radius:14px;font-size:17px;font-weight:800;color:var(--ink);padding:6px 8px;text-align:center;line-height:1.35;transition:.12s}
+.nmb:hover{border-color:var(--c1)}
+.nmb.on{background:var(--c1);border-color:var(--c1);color:#fff}
+.nmb small{display:block;font-size:13px;color:#1f8a5b}
+.nmb.on small{color:#fff}
+.gctl{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:900;color:var(--ink);margin-bottom:10px}
+.gctl>button:not(.cb){background:#eef2f8;border-radius:10px;font-size:22px;font-weight:900;width:38px;height:38px;color:var(--ink)}
+.b-abs{background:#fff;color:var(--ink);border:2px solid #dbe3ee;height:46px;font-size:20px;box-shadow:0 3px 0 #dbe3ee}
+.b-abs.on{background:#fde8e8;border-color:#e5676b;color:#b3302f;box-shadow:0 3px 0 #e5676b}
+.gwarn{background:#fff4e5;border:2px dashed #f0a47c;border-radius:14px;padding:6px 14px;font-size:18px;font-weight:800;color:#a24a1f;margin:-2px 0 10px}
+.gcard .gm s{color:#c94448;opacity:.8}
+.absG{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-height:470px;overflow:auto;padding:2px}
+.ab{background:#f4f7fb;border:2px solid #dbe3ee;border-radius:12px;font-size:16px;font-weight:800;color:var(--ink);padding:6px 8px;line-height:1.35;font-family:inherit}
+.ab:hover{border-color:#e5676b}
+.ab.off{background:#fde8e8;border-color:#e5676b;color:#b3302f;text-decoration:line-through}
+.gctl b{font-size:26px;min-width:30px;text-align:center}
+.b-rand2{background:linear-gradient(90deg,#7a64c8,#3d7cc9);height:46px;font-size:21px;margin-right:6px}
+.gnote{font-size:16px;color:var(--muted);font-weight:700}
+.groups{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.groups.g2,.groups.g3{grid-template-columns:repeat(3,1fr)}
+.groups.g9,.groups.g10{grid-template-columns:repeat(5,1fr)}
+.gcard{background:#f9fbfd;border:3px solid #dbe3ee;border-radius:18px;padding:8px 12px;text-align:right;transition:.12s;min-height:118px}
+.gcard:hover{border-color:var(--c3)}
+.gcard .gh{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:20px;font-weight:900;color:var(--ink)}
+.gcard .gh em{font-style:normal;font-size:14px;font-weight:800;color:var(--muted);white-space:nowrap}
+.gcard .gm{font-size:17px;font-weight:700;color:#3d4b66;line-height:1.6;margin-top:4px}
+.gcard.cur{border-color:var(--coral);background:#fff6f0;box-shadow:0 6px 16px rgba(239,138,98,.25)}
+.gcard.cur .gh em{color:#c0582f}
+.gcard.done{background:#eef8f2;border-color:#bfe3cf}
+.gcard.done .gh em{color:#1f8a5b}
+.qs-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px}
+.qs-foot:empty{display:none}
+.qs-pick{font-size:22px;font-weight:800;color:var(--ink);background:#fff;border-radius:16px;padding:8px 18px;box-shadow:0 4px 12px rgba(36,50,77,.08)}
+.qs-foot .b-go{height:62px;font-size:26px;padding:0 40px}
+.b-go:disabled{opacity:.45}
+.kind{display:flex;gap:4px;background:#fff;border-radius:16px;padding:4px;box-shadow:0 3px 10px rgba(36,50,77,.08)}
+.kind button{font-size:20px;font-weight:900;color:var(--muted);background:transparent;border-radius:12px;padding:4px 16px}
+.kind button.on{background:var(--c3);color:#fff}
+table.bd tr.wait td{color:var(--muted);background:#f6f8fb}
+#roster .mbox{width:860px}
+#rsTabs{display:flex;gap:8px;margin-bottom:10px}
+#rsTabs .tab{font-size:22px;padding:2px 22px}
+#rsText{width:100%;height:380px;font-family:inherit;font-size:21px;font-weight:700;line-height:1.6;border:3px solid #dbe3ee;border-radius:16px;padding:10px 14px;direction:rtl;resize:none;outline:none;color:var(--ink)}
+#rsText:focus{border-color:var(--c1)}
+.rs-bar{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:18px;font-weight:700;color:var(--muted)}
+.rs-bar .close{margin-top:0}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- ================= HOME ================= -->
+<section id="home" class="screen active">
+  <div class="home-wrap">
+    <div class="home-badge">🏫 مدرسة الخليل بن أحمد الإعدادية للبنين – قسم الرياضيات</div>
+    <div class="hero"><span id="heroA"></span><h1 class="home-title">🎯 <span class="t">مراجعة الامتحان الأول</span></h1><span id="heroB"></span></div>
+    <div class="home-sub">الرياضيات – الصف الأول الإعدادي</div>
+    <div class="modes">
+      <button class="mode m1" onclick="startMode(1)"><div class="art" id="art1"></div><span class="nm">🟦 مراجعة الفصل الأول</span><span class="ds">المجموعات</span><span class="ct" id="ct1"></span></button>
+      <button class="mode m2" onclick="startMode(2)"><div class="art" id="art2"></div><span class="nm">🟩 مراجعة الفصل الثاني</span><span class="ds">الجبر والدوال</span><span class="ct" id="ct2"></span></button>
+      <button class="mode m3" onclick="startMode(3)"><div class="art" id="art3"></div><span class="nm">🟪 مراجعة شاملة</span><span class="ds">أسئلة من الفصلين</span><span class="ct" id="ct3"></span></button>
+      <button class="mode m4" onclick="openQuick()"><div class="art" id="art4"></div><span class="nm">⚡ التحدي السريع</span><span class="ds">مجموعات أو فردي • لوحة شرف لكل صف</span><span class="ct" id="ct4"></span></button>
+    </div>
+    <div class="homeRow">
+      <button class="howbtn" onclick="openHow()">📚 طريقة استخدام المراجعة</button>
+      <button class="howbtn" onclick="toggleFS()">⛶ ملء الشاشة</button>
+    </div>
+    <div class="credits">
+      إعداد الأستاذ: <b>محمد سلمان الغسرة</b> &nbsp;|&nbsp; إشراف المعلم الأول: <b>إسماعيل خليل إبراهيم</b> &nbsp;|&nbsp; مدير المدرسة: <b>أ. محمد كامل العوضي</b>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUESTION ================= -->
+<section id="quiz" class="screen">
+  <div class="topbar">
+    <button class="homeb" onclick="goHome()">🏠 القائمة الرئيسية</button>
+    <div id="srcChips" style="display:flex;gap:8px"></div>
+    <div class="spacer"></div>
+    <div class="prog" id="prog"></div>
+    <div class="timer" id="timer">
+      <span>⏱️</span>
+      <button onclick="adjTimer(-30)" title="إنقاص ٣٠ ثانية">−</button>
+      <span class="tv" id="tv">٢:٠٠</span>
+      <button onclick="adjTimer(30)" title="زيادة ٣٠ ثانية">+</button>
+      <button id="tplay" onclick="toggleTimer()">▶️</button>
+      <button onclick="resetTimer()" title="إعادة المؤقت">🔄</button>
+    </div>
+    <button class="fsb" onclick="toggleFS()" title="ملء الشاشة">⛶</button>
+  </div>
+
+  <div class="card" id="card">
+    <div class="card-scroll" id="cardScroll">
+      <div class="qhead"><span class="qnum" id="qnum"></span></div>
+      <div id="qtext"></div>
+    </div>
+    <div class="aside"><div class="ill" id="ill"></div><div class="skill" id="skill"></div><div id="simTag"></div></div>
+    <div class="hint" id="hint"></div>
+  </div>
+
+  <div class="controls">
+    <button class="cb b-nav" id="bNext" onclick="nav(1)">التالي ➡️</button>
+    <button class="cb b-hint" onclick="toggleHint()">💡 تلميح</button>
+    <button class="cb b-sol" id="bSol" onclick="toggleSol()">👁️ إظهار الحل</button>
+    <button class="cb b-sim" id="bSim" onclick="makeSimilar()">🔄 سؤال مشابه</button>
+    <button class="cb b-back" id="bBack" onclick="backToOriginal()" style="display:none">↩️ السؤال الأصلي</button>
+    <button class="cb b-rand" id="bRand" onclick="randomQ()" style="display:none">🎲 سؤال عشوائي</button>
+    <div class="grow"></div>
+    <button class="cb b-nav" id="bPrev" onclick="nav(-1)">⬅️ السابق</button>
+  </div>
+</section>
+
+
+<!-- ================= QUICK CHALLENGE: SETUP ================= -->
+<section id="qsetup" class="screen">
+  <div class="topbar" style="margin:12px 18px 0">
+    <button class="homeb" onclick="goHome()">🏠 القائمة الرئيسية</button>
+    <button class="homeb" onclick="openBoard(curCls)">🏆 لوحة شرف الصف</button>
+    <button class="homeb" style="background:#efebfa;color:#5b47a6" onclick="trialRun()">🧪 جولة تجريبية</button>
+    <button class="homeb" onclick="openRoster(curCls)">📋 قوائم الطلاب</button>
+    <div class="spacer"></div>
+    <div class="qtime" title="عدد الأسئلة">📝 الأسئلة <button onclick="adjQN(-1)">−</button><input id="qnIn" type="text" maxlength="2" inputmode="numeric" onchange="setQN(this.value)" onkeydown="if(event.key==='Enter')this.blur()"><button onclick="adjQN(1)">+</button></div>
+    <div class="qtime" title="وقت التحدي">⏱️ الوقت <button onclick="adjQT(-30)">−</button><span id="qtLbl"></span><button onclick="adjQT(30)">+</button></div>
+    <button class="fsb" onclick="toggleFS()" title="ملء الشاشة">⛶</button>
+  </div>
+  <div class="qs2">
+    <div class="qs-head2"><div class="qs-ill" id="qsIll"></div><div><h1>⚡ <span>التحدي السريع</span></h1><p><span id="qsCount"></span> متنوعة من الفصلين • اختيار من متعدد • ⏱️ <span id="qsTime"></span></p></div></div>
+    <div class="qs-row">
+      <div class="qs-lab"><b>١</b> الصف</div><div class="classes" id="classBtns"></div>
+      <div class="qs-lab" style="min-width:0;margin-right:10px"><b>٢</b> طريقة اللعب</div>
+      <div class="modes2"><button id="modeG" onclick="setMode('g')">👥 مجموعات</button><button id="modeI" onclick="setMode('i')">👤 فردي</button></div>
+    </div>
+    <div class="qs-panel" id="qsPanel"></div>
+    <div class="qs-foot" id="qsFoot"></div>
+  </div>
+</section>
+
+<!-- ================= QUICK CHALLENGE: PLAY ================= -->
+<section id="qplay" class="screen">
+  <div class="topbar">
+    <span class="chip train" id="qpWho"></span>
+    <div class="spacer"></div>
+    <div class="dots" id="qpDots"></div>
+    <div class="spacer"></div>
+    <div class="prog" id="qpProg"></div>
+    <div class="qpt" id="qpT"><span>⏱️</span><span class="tv" id="qpTv"></span></div>
+  </div>
+  <div class="tbar" id="qpBar"><div></div></div>
+  <div class="qp-row"><div class="qp-side" id="qpSide"></div><div class="card qp-card"><div class="qp-inner" id="qpInner"><div class="qp-num" id="qpNum"></div><div class="qp-q" id="qpQ"></div><div class="qp-opts" id="qpOpts"></div></div></div></div>
+  <div class="qp-foot">اختر الإجابة (أو بالأرقام من ١ إلى ٤) • يظهر التصحيح وطريقة الحل، ثم اضغط «التالي» (أو Enter) • يتوقف المؤقت أثناء قراءة التصحيح</div>
+</section>
+
+<!-- ================= QUICK CHALLENGE: RESULT ================= -->
+<section id="qresult" class="screen">
+  <div class="res">
+    <div class="box res-side">
+      <div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="86" fill="none" stroke="#e6ecf4" stroke-width="18"/><circle id="rRing" cx="100" cy="100" r="86" fill="none" stroke="#2f9c7a" stroke-width="18" stroke-linecap="round" stroke-dasharray="0 541"/></svg>
+        <div class="gnum"><b id="rG"></b><span>من ٢٠</span></div></div>
+      <div class="stars" id="rStars"></div>
+      <div class="r-title" id="rTitle"></div>
+      <div class="r-exam" id="rExam"></div>
+      <div class="r-stats" id="rStats"></div>
+    </div>
+    <div class="box res-main">
+      <div class="r-msg" id="rMsg"></div>
+      <div class="r-skills" id="rSkills"></div>
+      <h3 id="rH3">📋 مراجعة إجاباتكم</h3><div class="r-mem" id="rMem"></div>
+      <div class="r-list" id="rList"></div>
+    </div>
+  </div>
+  <div class="controls"><div id="rCtl" style="display:flex;gap:12px"></div>
+    <div class="grow"></div>
+    <button class="cb b-nav" onclick="goHome()">🏠 القائمة الرئيسية</button>
+  </div>
+</section>
+
+<!-- ================= QUICK CHALLENGE: HONOR BOARD ================= -->
+<section id="qboard" class="screen">
+  <div class="topbar">
+    <button class="homeb" onclick="goHome()">🏠 القائمة الرئيسية</button>
+    <button class="homeb" onclick="openQuick()">⚡ التحدي السريع</button>
+    <div class="spacer"></div>
+    <div class="bd-title" id="bdTitle">🏆 لوحة الشرف</div>
+    <div class="spacer"></div>
+    <button class="homeb" onclick="clearBoard()">🗑️ مسح لوحة الصف</button>
+  </div>
+  <div class="tabs" id="bdTabs"></div>
+  <div class="card qp-card"><div class="bd-inner" id="bdBody"></div></div>
+</section>
+
+<div class="modal" id="roster">
+  <div class="mbox">
+    <h2>📋 قوائم الطلاب</h2>
+    <div id="rsTabs"></div>
+    <textarea id="rsText" oninput="rsCount()" placeholder="اكتب اسم كل طالب في سطر مستقل…&#10;أو الصق القائمة كاملة هنا"></textarea>
+    <div class="rs-bar"><button class="close" onclick="closeRoster(true)">💾 حفظ وإغلاق</button><button class="close" style="background:#8592ab" onclick="closeRoster(false)">إلغاء</button><span id="rsCnt"></span><span>• اسم في كل سطر • تُحفظ على هذا الجهاز</span></div>
+  </div>
+</div>
+<div class="modal" id="absM"><div class="mbox" style="width:1000px">
+  <h2 id="absT"></h2>
+  <p style="font-size:18px;font-weight:700;color:var(--muted);margin:-6px 0 10px">اضغط على اسم الطالب الغائب ليُستبعد من القرعة، واضغط عليه مرة أخرى لإلغاء الغياب. يُمسح الغياب تلقائيًا في اليوم التالي.</p>
+  <div class="absG" id="absG"></div>
+  <div class="rs-bar"><button class="close" onclick="closeAbs()">✔️ تم</button><button class="close" style="background:#8592ab" onclick="clearAbs()">إلغاء كل الغياب</button><span id="absC"></span></div>
+</div></div>
+<div class="modal" id="ck"><div class="mbox" style="width:640px;text-align:center"><h2 style="color:#c0582f">⚠️ تأكيد</h2><p id="ckMsg" style="font-size:24px;font-weight:800;line-height:1.6;margin-bottom:6px"></p>
+  <div style="display:flex;gap:12px;justify-content:center"><button class="close" id="ckYes" style="background:#d9534f">نعم، متأكد</button><button class="close" style="background:#8592ab" onclick="$('ck').classList.remove('show')">إلغاء</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="how" onclick="if(event.target===this)closeHow()">
+  <div class="mbox">
+    <h2>📚 طريقة استخدام المراجعة</h2>
+    <ul>
+      <li>١️⃣ اختر نوع المراجعة: الفصل الأول، أو الفصل الثاني، أو المراجعة الشاملة.</li>
+      <li>📝 يظهر السؤال الأصلي كما في ورقة المراجعة مع مصدره (الفصل ورقم الصفحة) وصورة توضيحية للمهارة. يحل الطلاب على السبورة أو أوراقهم.</li>
+      <li>👁️ <b>إظهار الحل</b>: تُكتب الإجابات في أماكنها المخصصة داخل السؤال (الفراغات والجداول والمربعات) كما في الورقة، و🙈 <b>إخفاء الحل</b> يعيدها فارغة.</li>
+      <li>💡 <b>تلميح</b>: فكرة تساعد الطلاب على البدء دون كشف الإجابة.</li>
+      <li>🔄 <b>سؤال مشابه</b>: سؤال تدريب جديد على المهارة نفسها بأرقام مختلفة (ليس من الكتاب). ↩️ للعودة للسؤال الأصلي.</li>
+      <li>⏱️ المؤقت اختياري: ▶️ بدء/إيقاف، 🔄 إعادة، (+ / −) لتعديل الوقت. لا ينتقل التطبيق لأي سؤال تلقائيًا.</li>
+      <li>⚡ <b>التحدي السريع</b>: اختر الصف ثم طريقة اللعب: 👥 مجموعات (يقسّم التطبيق الصف عشوائيًا إلى العدد الذي تختاره، وتلعب المجموعات بالدور) أو 👤 فردي (يختار الطالب اسمه من القائمة). تُكتب الأسماء مرة واحدة من «📋 قوائم الطلاب». قبل البدء يمكن تشغيل «🧪 جولة تجريبية» (٣ أسئلة في دقيقة، لا تُحسب) لتعليم الطلاب طريقة اللعب. لكل صف لوحة شرف خاصة به. في طور المجموعات يمكن تحديد الطلاب الغائبين من زر «🚫 الغياب» فلا يدخلون في القرعة (يُمسح الغياب تلقائيًا في اليوم التالي). يحل اللاعب أسئلة اختيار من متعدد بالعدد الذي تحدده من «📝 عدد الأسئلة» (١٠ افتراضيًا) خلال الوقت المحدد (٥ دقائق، ويمكن تعديله). بعد كل سؤال يظهر التصحيح والإجابة الصحيحة وطريقة الحل المختصرة ثم يضغط «التالي» (يتوقف المؤقت أثناء التصحيح)، وفي النهاية تظهر النتيجة من ٢٠، ويُسجَّل في لوحة شرف صفه (محفوظة على هذا الجهاز).</li>
+      <li>⛶ <b>ملء الشاشة</b> لعرض المراجعة على كامل شاشة اللابتوب أو جهاز العرض.</li>
+      <li>⌨️ اختصارات: <span class="kbd">→</span> التالي، <span class="kbd">←</span> السابق، <span class="kbd">Space</span> إظهار/إخفاء الحل، <span class="kbd">H</span> تلميح، <span class="kbd">S</span> سؤال مشابه، <span class="kbd">T</span> المؤقت، <span class="kbd">F</span> ملء الشاشة.</li>
+    </ul>
+    <button class="close" onclick="closeHow()">حسنًا 👍</button>
+  </div>
+</div>
+</div>
+
+<script>
+/* ====================== helpers ====================== */
+const AD='٠١٢٣٤٥٦٧٨٩';
+const ar=v=>String(v).replace(/\d/g,d=>AD[d]);
+const M=s=>`<span class="m">${s}</span>`;
+const S=a=>a.length?M('{'+a.map(x=>`<bdi>${ar(x)}</bdi>`).join('، ')+'}'):M('∅');
+const SS=a=>S([...a].sort((x,y)=>x-y));
+const P=(b,e)=>`<span class="pw"><bdi>${ar(b)}</bdi><sup><bdi>${ar(e)}</bdi></sup></span>`; // exponent written to the LEFT of the base (Arabic)
+const R=v=>`<span class="root"><span class="rad">√</span><span class="rv">${ar(v)}</span></span>`;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const sample=(arr,k)=>shuffle(arr).slice(0,k);
+const range=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(i);return r};
+const factors=n=>range(1,n).filter(d=>n%d===0);
+const ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
+const LBL=['أ','ب','ج','د'];
+const cw=(n,pl,sg,du)=>n===2?(du||`${ar(2)} ${pl}`):n<=10?`${ar(n)} ${pl}`:`${ar(n)} ${sg}`;
+
+/* worksheet pieces */
+const slot=a=>`<span class="slot"><span class="sa">${a}</span></span>`;     // blank to fill
+const work=(h,min)=>`<div class="work"${min?` style="min-height:${min}em"`:''}><div class="sa">${h}</div></div>`; // empty answer space
+const why=t=>`<div class="why sa">${t}</div>`;
+const lead=t=>`<div class="lead">${t}</div>`;
+const cols2=(a,b)=>`<div class="cols2"><div>${a}</div><div>${b}</div></div>`;
+const table=(rows,cls='')=>`<table class="wt ${cls}">${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+const final=t=>`<span class="final sa">🎯 ${t}</span>`;
+
+/* Venn drawing (right circle = first set) */
+function vennSVG(nR,nL,onlyR,both,onlyL){
+  const col=(xs,x)=>{const n=xs.length,gap=40,y0=140-(n-1)*gap/2;return xs.map((v,i)=>`<text x="${x}" y="${y0+i*gap}" class="vt">${ar(v)}</text>`).join('')};
+  return `<svg viewBox="0 0 420 280" xmlns="http://www.w3.org/2000/svg">
+  <style>.vt{font:700 28px Cairo,Tahoma,sans-serif;fill:#1b2440;text-anchor:middle;dominant-baseline:middle}.vl{font:900 32px Cairo,Tahoma,sans-serif;text-anchor:middle}</style>
+  <circle cx="265" cy="150" r="112" fill="rgba(47,124,246,.10)" stroke="#2f7cf6" stroke-width="4"/>
+  <circle cx="155" cy="150" r="112" fill="rgba(23,168,101,.10)" stroke="#17a865" stroke-width="4"/>
+  <text x="372" y="34" class="vl" fill="#2f7cf6">${nR}</text><text x="48" y="34" class="vl" fill="#17a865">${nL}</text>
+  ${col(onlyR,318)}${col(both,210)}${col(onlyL,102)}</svg>`;
+}
+function setSVG(name,els,color='#0b8a4c'){
+  const per=els.length>4?3:2,rows=Math.ceil(els.length/per);
+  const h=Math.max(150,rows*46+64);
+  let t='';els.forEach((v,i)=>{const r=Math.floor(i/per),c=i%per;const cnt=Math.min(per,els.length-r*per);
+    const x=170+((cnt-1)/2-c)*62;const y=h/2-(rows-1)*23+r*46;t+=`<text x="${x}" y="${y}" class="vt">${ar(v)}</text>`});
+  return `<svg viewBox="0 0 340 ${h}" xmlns="http://www.w3.org/2000/svg"><style>.vt{font:700 28px Cairo,Tahoma,sans-serif;fill:#0b8a4c;text-anchor:middle;dominant-baseline:middle}</style>
+  <ellipse cx="160" cy="${h/2}" rx="135" ry="${h/2-10}" fill="rgba(11,138,76,.07)" stroke="${color}" stroke-width="4"/>
+  <text x="318" y="30" style="font:900 32px Cairo,Tahoma,sans-serif" fill="${color}" text-anchor="middle">${name}</text>${t}</svg>`;
+}
+
+/* ====================== builders (originals & similar use the same layout) ====================== */
+const B={
+ pattern({rate,start,n,ctx='plant'}){
+   let q,u,cnt=false,what,thing;
+   if(ctx==='plant'){q=`ينمو نبات ${ar(rate)} سم كل أسبوع. إذا كان طوله ${ar(start)} سم في البداية، كم يصبح طوله بعد ${ar(n)} أسابيع؟`;u='سم';what='طول النبات';thing='الطول'}
+   else if(ctx==='tree'){q=`تنمو شجرة صغيرة ${ar(rate)} سم كل أسبوع. إذا كان طولها ${ar(start)} سم في البداية، كم يصبح طولها بعد ${ar(n)} أسابيع؟`;u='سم';what='طول الشجرة';thing='الطول'}
+   else if(ctx==='save'){q=`يدّخر خالد مبلغ ${ar(rate)} د.ب كل أسبوع. إذا كان معه ${ar(start)} د.ب في البداية، كم يصبح معه بعد ${ar(n)} أسابيع؟`;u='د.ب';what='المبلغ مع خالد';thing='المبلغ'}
+   else {q=`مع سارة ${ar(start)} ملصقات، وتحصل على ${ar(rate)} ملصقات جديدة كل أسبوع. كم ملصقًا يصبح معها بعد ${ar(n)} أسابيع؟`;cnt=true;what='عدد ملصقات سارة';thing='العدد'}
+   const U=v=>cnt?cw(v,'ملصقات','ملصقًا'):`${ar(v)} ${u}`;
+   const head=u==='سم'?'الطول (سم)':u==='د.ب'?'المبلغ (د.ب)':'عدد الملصقات';
+   const wk=range(0,n), ans=start+n*rate;
+   const t=`<table class="wt center" style="margin:.1em 0 .15em"><tr><td><span class="sa">الأسبوع</span></td>${wk.map(w=>`<td><span class="sa">${ar(w)}</span></td>`).join('')}</tr>
+     <tr><td><span class="sa">${head}</span></td>${wk.map(w=>`<td><span class="sa">${ar(start+rate*w)}</span></td>`).join('')}</tr></table>`;
+   const step=(n,ic,lab,body)=>`<div class="st"><div class="stl"><b>${n}</b>${ic} ${lab}</div><div class="stc">${body}</div></div>`;
+   const sa=h=>`<span class="sa">${h}</span>`;
+   return {ill:'pat_'+ctx,q:lead(q)+`<div class="steps4">
+     ${step('١','🔍','أفهم',sa(`<b>المعطيات:</b> ${thing} في البداية ${U(start)}، ويزيد ${U(rate)} كل أسبوع. &nbsp; <b>المطلوب:</b> ${what} بعد ${ar(n)} أسابيع.`))}
+     ${step('٢','📝','أخطط',sa(`أبحث عن نمط: أعمل جدولًا وأضيف ${ar(rate)} في كل أسبوع.`))}
+     ${step('٣','✏️','أحل',t+sa(`${what} بعد ${ar(n)} أسابيع = `)+`<span class="final sa">🎯 ${U(ans)}</span>`)}
+     ${step('٤','✅','أتحقق',sa(`${M(`${ar(start)} + ${ar(n)} × ${ar(rate)} = ${ar(start)} + ${ar(n*rate)} = ${ar(ans)}`)} ✔️ الإجابة معقولة.`))}
+   </div>`,
+     hint:'استعمل الخطوات الأربع: أفهم (ما المعطيات؟ وما المطلوب؟) ← أخطط ← أحل ← أتحقق.'};
+ },
+ roster({a,b,n1,word,letters,n2}){
+   const el=range(a+1,b-1);
+   return {q:lead('عبّر عن كل مجموعة فيما يأتي بطريقة ذكر العناصر:')+cols2(
+      `<div class="stmt">${n1} = مجموعة الأعداد الكلية المحصورة بين العددين ${ar(a)} و${ar(b)}</div>`+work(`${n1} = ${S(el)}`+why(`نبدأ من ${ar(a+1)} وننتهي عند ${ar(b-1)}؛ العددان ${ar(a)} و${ar(b)} لا يدخلان.`),4),
+      `<div class="stmt">${n2} = مجموعة أحرف كلمة «${word}»</div>`+work(`${n2} = ${M('{'+letters.join('، ')+'}')}`+why('الحرف المكرر يُكتب مرة واحدة فقط.'),4)),
+    hint:`«المحصورة بين» تعني أن العددين ${ar(a)} و${ar(b)} لا يدخلان. وفي الحروف: الحرف المكرر يُكتب مرة واحدة فقط.`};
+ },
+ vennRep({n1,par,lo,hi,n2,f}){
+   const el=range(lo+1,hi).filter(x=>par==='الزوجية'?x%2===0:x%2===1), fa=factors(f);
+   const box=(n,e)=>`<div class="sa"><div class="vbox">${setSVG(n,e)}</div><div style="text-align:center">${n} = ${S(e)}</div></div>`;
+   return {q:lead('مثّل بأشكال ڤن المجموعات الآتية:')+cols2(
+      `<div class="stmt">${n1} = مجموعة الأعداد ${par} الأكبر من ${ar(lo)} والأصغر من أو تساوي ${ar(hi)}</div>`+`<div class="work" style="min-height:7em">${box(n1,el)}</div>`,
+      `<div class="stmt">${n2} = مجموعة عوامل العدد ${ar(f)}</div>`+`<div class="work" style="min-height:7em">${box(n2,fa)}</div>`),
+    hint:'اكتب عناصر كل مجموعة أولًا، ثم ضع العناصر داخل منحنى مغلق واكتب اسم المجموعة بجانبه.'};
+ },
+ member({sets,items}){
+   const def=Object.entries(sets).map(([k,v])=>`${k} = ${S(v)}`).join('، ');
+   const cells=items.map(([v,n])=>{const ok=sets[n].includes(v);return `${M(ar(v))} ${slot(M(ok?'∈':'∉'))} ${n}`+why(`${ar(v)} ${ok?'موجود':'غير موجود'} في ${n}`)});
+   return {q:lead(`إذا كانت ${def}`)+lead('فاكتب الرمز ∈ أو ∉ في الفراغ لتحصل على عبارة صحيحة:')+table([cells.slice(0,3),cells.slice(3,6)]),
+     hint:'الرمز ∈ يعني «ينتمي إلى»: هل العنصر موجود فعلًا بين عناصر المجموعة؟ وإن لم يكن موجودًا نكتب ∉.'};
+ },
+ subsets({sets,items}){
+   const def=Object.entries(sets).map(([k,v])=>`${k} = ${S(v)}`).join('، ');
+   const show=l=>typeof l==='number'?M(ar(l)):Array.isArray(l)?S(l):l;
+   const cells=items.map(([l,r])=>{
+     const B2=sets[r];let sym,w;
+     if(typeof l==='number'){const ok=B2.includes(l);sym=ok?'∈':'∉';w=`عنصر ${ok?'موجود':'غير موجود'} في ${r}`}
+     else{const A=Array.isArray(l)?l:sets[l];const miss=A.filter(x=>!B2.includes(x));
+       sym=miss.length?'⊄':'⊆';w=miss.length?`${ar(miss[0])} غير موجود في ${r}`:`كل العناصر موجودة في ${r}`}
+     return `${show(l)} ${slot(M(sym))} ${r}`+why(w)});
+   return {q:lead(`إذا كانت ${def}`)+lead('فاكتب الرمز المناسب ∈ أو ∉ أو ⊆ أو ⊄ في الفراغ لتحصل على عبارة صحيحة:')+table([cells.slice(0,3),cells.slice(3,6)]),
+     hint:'إذا كان الطرف الأيمن عنصرًا (عددًا) نستعمل ∈ أو ∉، وإذا كان مجموعة (بين قوسين أو اسم مجموعة) نستعمل ⊆ أو ⊄.'};
+ },
+ interUnion({sets,ops}){
+   const def=Object.entries(sets).map(([k,v])=>`${k} = ${S(v)}`).join('، ');
+   const calc=([a,o,b])=>o==='∩'?sets[a].filter(x=>sets[b].includes(x)):[...new Set([...sets[a],...sets[b]])];
+   const cells=ops.map(op=>{const r=calc(op);return `${M(`${op[0]} ${op[1]} ${op[2]} =`)}`+work(`${SS(r)}`+why(op[1]==='∩'?(r.length?'العناصر المشتركة':'لا يوجد عنصر مشترك ← مجموعة خالية'):'كل العناصر دون تكرار'),2.6)});
+   return {q:lead(`${def}، أوجد ما يلي:`)+table([cells]),
+     hint:'التقاطع ∩: العناصر المشتركة في المجموعتين معًا. الاتحاد ∪: كل العناصر في المجموعتين مع عدم تكرار المشترك.'};
+ },
+ vennRead({nR,nL,onlyR,both,onlyL}){
+   const A=[...onlyR,...both],Bb=[...both,...onlyL],U=[...onlyR,...both,...onlyL];
+   const line=(lab,v)=>`<div class="item bul">${M(lab+' =')} ${slot(SS(v))}</div>`;
+   return {q:`<div style="display:flex;align-items:center;gap:1.4em"><div style="flex:1">${lead('مستعملًا شكل ڤن المجاور، أوجد ما يلي:')}
+      <div class="grid1">${line(nR,A)}${line(nL,Bb)}${line(`${nR} ∩ ${nL}`,both)}${line(`${nR} ∪ ${nL}`,U)}</div></div>
+      <div class="qvenn">${vennSVG(nR,nL,onlyR,both,onlyL)}</div></div>`,
+     hint:`عناصر ${nR} هي كل ما داخل دائرة ${nR} (بما فيها الجزء المشترك). والتقاطع هو الجزء المشترك فقط.`};
+ },
+ vennProb({total,a,b,both,ctx}){
+   const C={colors:{A:'الأزرق',Bn:'الأحمر',u:['أطفال','طفلًا','طفلان'],
+     q:`في مجموعة مكونة من ${ar(total)} طفلًا، يفضل ${ar(a)} طفلًا منهم اللون الأزرق، و${ar(b)} طفلًا يفضلون اللون الأحمر، و${ar(both)} أطفال يفضّلون كِلا اللونين. كم طفلًا لا يفضل أيًّا من اللونين الأحمر أو الأزرق؟ <b>(استعمل أشكال ڤن)</b>`},
+     sport:{A:'كرة القدم',Bn:'كرة السلة',u:['طلاب','طالبًا','طالبان'],
+     q:`في صف فيه ${ar(total)} طالبًا، يمارس ${ar(a)} طالبًا كرة القدم، و${ar(b)} طالبًا يمارسون كرة السلة، و${ar(both)} طلاب يمارسون اللعبتين معًا. كم طالبًا لا يمارس أيًّا من اللعبتين؟ <b>(استعمل أشكال ڤن)</b>`},
+     fruit:{A:'التفاح',Bn:'الموز',u:['أشخاص','شخصًا','شخصان'],
+     q:`سُئل ${ar(total)} شخصًا عن الفاكهة المفضلة، فقال ${ar(a)} منهم إنهم يحبون التفاح، و${ar(b)} يحبون الموز، و${ar(both)} يحبون النوعين معًا. كم شخصًا لا يحب أيًّا من النوعين؟ <b>(استعمل أشكال ڤن)</b>`},
+     books:{A:'القصص',Bn:'المجلات',u:['طلاب','طالبًا','طالبان'],
+     q:`في مكتبة المدرسة ${ar(total)} طالبًا، يقرأ ${ar(a)} منهم القصص، و${ar(b)} يقرؤون المجلات العلمية، و${ar(both)} يقرؤون النوعين. كم طالبًا لا يقرأ أيًّا من النوعين؟ <b>(استعمل أشكال ڤن)</b>`}}[ctx];
+   const oa=a-both,ob=b-both,sum=oa+ob+both,none=total-sum;
+   const svg=`<svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg" style="width:9.5em"><style>.vt{font:800 32px Cairo,Tahoma,sans-serif;fill:#0b8a4c;text-anchor:middle;dominant-baseline:middle}.vl{font:800 24px Cairo,Tahoma,sans-serif;text-anchor:middle}</style>
+     <rect x="6" y="6" width="508" height="288" rx="16" fill="#fff" stroke="#8b96b3" stroke-width="3"/>
+     <circle cx="320" cy="160" r="105" fill="rgba(47,124,246,.12)" stroke="#2f7cf6" stroke-width="4"/>
+     <circle cx="200" cy="160" r="105" fill="rgba(229,72,77,.10)" stroke="#e5484d" stroke-width="4"/>
+     <text x="380" y="36" class="vl" fill="#2f7cf6">${C.A}</text><text x="140" y="36" class="vl" fill="#e5484d">${C.Bn}</text>
+     <text x="365" y="165" class="vt">${ar(oa)}</text><text x="260" y="165" class="vt">${ar(both)}</text><text x="155" y="165" class="vt">${ar(ob)}</text>
+     <text x="470" y="268" class="vt" style="fill:#b45309">${ar(none)}</text></svg>`;
+   const calc=`<div style="font-size:.8em;line-height:1.75">
+     <div>${C.A} فقط: ${M(`${ar(a)} − ${ar(both)} = ${ar(oa)}`)}</div>
+     <div>${C.Bn} فقط: ${M(`${ar(b)} − ${ar(both)} = ${ar(ob)}`)}</div>
+     <div>داخل الدائرتين: ${M(`${ar(oa)} + ${ar(both)} + ${ar(ob)} = ${ar(sum)}`)}</div>
+     <div>لا يفضّل أيًّا منهما: ${M(`${ar(total)} − ${ar(sum)} = ${ar(none)}`)}</div>${final(cw(none,...C.u))}</div>`;
+   return {ill:'vp_'+ctx,q:lead(C.q)+`<div class="work" style="min-height:7.5em"><div class="sa"><div class="vbox">${svg}${calc}</div></div></div>`,
+     hint:`ابدأ بالجزء المشترك (${ar(both)}) في منتصف الشكل، ثم احسب ${C.A} فقط، و${C.Bn} فقط.`};
+ },
+ powers({list}){
+   const exp=(b,e)=>Array(e).fill(ar(b)).join(' × ');
+   return {q:lead('اكتب كل قوة كحاصل ضرب العامل في نفسه، ثم أوجد قيمتها:')+`<div class="grid2" style="margin-top:.6em;row-gap:1em">${list.map(([b,e])=>`<div class="item">${M(`${P(b,e)} =`)} ${slot(M(`${exp(b,e)} = ${ar(b**e)}`))}</div>`).join('')}</div>`,
+     hint:'الأس يخبرك بعدد مرات ضرب الأساس في نفسه. مثلًا: الأس ٣ يعني أن الأساس يُكتب ٣ مرات بينها علامة ×.'};
+ },
+ expForm({g1,g2}){
+   const prod=g=>g.map(([b,c])=>Array(c).fill(ar(b)).join(' × ')).join(' × ');
+   const ex=g=>g.map(([b,c])=>P(b,c)).join(' × ');
+   return {q:lead('اكتب حاصل الضرب الآتي بالصورة الأسية:')+`<div class="grid1" style="margin-top:.6em;gap:1em">${[g1,g2].map(g=>`<div class="item">${M(prod(g)+' =')} ${slot(M(ex(g)))}`+why(g.map(([b,c])=>`${ar(b)} مكرر ${ar(c)} ${c>2?'مرات':'مرة'}`).join(' ، '))+`</div>`).join('')}</div>`,
+     hint:'عُدّ كم مرة تكرر كل عدد: العدد المكرر هو الأساس، وعدد مرات تكراره هو الأس.'};
+ },
+ squares({nums}){
+   return {q:lead('أوجد مربعات الأعداد الآتية:')+`<div class="grid2" style="margin-top:.6em">${nums.map((n,i)=>`<div class="item"><span class="pl">(${LBL[i]})</span> ${M(ar(n)+' =')} ${slot(M(`${ar(n)} × ${ar(n)} = ${ar(n*n)}`))}</div>`).join('')}</div>`,
+     hint:'مربع العدد يعني ضرب العدد في نفسه.'};
+ },
+ roots({nums}){
+   const cells=nums.map(n=>{const r=Math.round(Math.sqrt(n));return `${R(n)} ${M('=')} ${slot(M(ar(r)))}`+why(`لأن ${ar(r)} × ${ar(r)} = ${ar(n)}`)});
+   return {q:lead('أوجد الجذور التربيعية الآتية:')+table([cells.slice(0,2),cells.slice(2,4)]),
+     hint:'ابحث عن عدد إذا ضربته في نفسه أعطاك العدد الموجود تحت الجذر.'};
+ },
+ order({e1,e2}){
+   const {a,b,c,d,e,f}=e1,{g,h,i,j}=e2;
+   const p=c-d, x=b*p, y=e*f, r1=a+x-y, hi=h*i, j2=j*j, r2=g-hi+j2;
+   const L=t=>`<div>${M(t)}</div>`;
+   const w1=`<div style="line-height:1.8">${L(`= ${ar(a)} + ${ar(b)} × ${ar(p)} − ${ar(e)} × ${ar(f)}`)}${L(`= ${ar(a)} + ${ar(x)} − ${ar(y)}`)}${L(`= ${ar(a+x)} − ${ar(y)}`)}${final(ar(r1))}</div>`+why('الأقواس ← الضرب ← الجمع والطرح بالترتيب');
+   const w2=`<div style="line-height:1.8">${L(`= ${ar(g)} − ${ar(h)} × ${ar(i)} + ${ar(j2)}`)}${L(`= ${ar(g)} − ${ar(hi)} + ${ar(j2)}`)}${L(`= ${ar(g-hi)} + ${ar(j2)}`)}${final(ar(r2))}</div>`+why('الأسس ← الضرب ← الطرح والجمع بالترتيب');
+   return {q:lead('احسب قيمة كل مما يأتي:')+table([[M(`${ar(a)} + ${ar(b)} (${ar(c)} − ${ar(d)}) − ${ar(e)} × ${ar(f)}`)+work(w1,7.2),
+                                                M(`${ar(g)} − ${ar(h)} × ${ar(i)} + ${P(j,2)}`)+work(w2,7.2)]],'thick'),
+     hint:'رتّب العمليات: الأقواس أولًا، ثم الأسس، ثم الضرب والقسمة، ثم الجمع والطرح بالترتيب. العدد الملاصق للقوس يعني الضرب.'};
+ },
+ backward({m,k,op,x,wording='orig'}){
+   const r=op==='+'?x*m+k:x*m-k, mid=op==='+'?r-k:r+k;
+   const q=wording==='orig'
+     ?`ضُرب عدد ما في العدد ${ar(m)}، ثم ${op==='+'?`أضيف ${ar(k)} إلى`:`طُرح ${ar(k)} من`} الناتج، فكان الناتج النهائي ${ar(r)}، فما العدد؟`
+     :`فكّر أحمد في عدد، فضربه في ${ar(m)}، ثم ${op==='+'?`أضاف ${ar(k)} إلى`:`طرح ${ar(k)} من`} الناتج، فحصل على ${ar(r)}. ما العدد الذي فكّر فيه أحمد؟`;
+   // guess and check: one guess too small (or too big), one on the other side, then the right number
+   const f=g=>op==='+'?g*m+k:g*m-k;
+   let gs=x>=3?[x-2,x+1,x]:[x+2,x+1,x];
+   if(gs.some(g=>f(g)<0))gs=[x+2,x+1,x];
+   const sgn=op==='+'?'+':'−';
+   const rows=gs.map(g=>{const v=f(g);const res=v===r?'<span style="color:#1f8a5b">✔️ صحيح</span>':v<r?'<span style="color:#c0582f">أصغر من '+ar(r)+' ⬆️</span>':'<span style="color:#c0582f">أكبر من '+ar(r)+' ⬇️</span>';
+     return `<tr><td>${M(ar(g))}</td><td>${M(`${ar(g)} × ${ar(m)} ${sgn} ${ar(k)} = ${ar(g*m)} ${sgn} ${ar(k)} = ${ar(v)}`)}</td><td>${res}</td></tr>`}).join('');
+   const w=`<table class="wt center" style="font-size:.85em"><tr><td style="width:18%">التخمين</td><td style="width:52%">التحقق</td><td>النتيجة</td></tr>${rows}</table>
+     <div style="margin-top:.3em">${final('العدد هو '+ar(x))}</div>`;
+   return {q:lead(q)+`<div class="work" style="min-height:8em"><div class="sa">${w}</div></div>`,
+     hint:`خمّن عددًا، ثم اضربه في ${ar(m)} و${op==='+'?'أضف':'اطرح'} ${ar(k)}، وقارن الناتج بـ ${ar(r)}: هل هو أكبر أم أصغر؟ ثم عدّل تخمينك.`};
+ },
+ types({items,why:ws}){
+   return {q:lead('حدد إذا كانت كل مجموعة مما يأتي منتهية أو غير منتهية أو خالية:')+
+     `<table class="wt">${items.map((it,i)=>`<tr><td style="width:62%">${it[0]}</td><td><span class="sa">${it[1]}</span>${why(ws[i])}</td></tr>`).join('')}</table>`,
+     hint:'هل يمكن عدّ العناصر وتنتهي؟ ← منتهية. هل تستمر بلا نهاية؟ ← غير منتهية. هل لا يوجد أي عنصر؟ ← خالية.'};
+ },
+ equal({items}){
+   return {q:lead('اكتب الرمز المناسب = أو ≠ في الفراغ لتحصل على عبارة صحيحة:')+`<div class="grid1" style="margin-top:.5em;gap:.9em">${items.map(([l,r,eq,w])=>`<div class="item bul">${l} ${slot(M(eq?'=':'≠'))} ${r}${why(w)}</div>`).join('')}</div>`,
+     hint:'تكون المجموعتان متساويتين إذا كان لهما العناصر نفسها تمامًا (لا زيادة ولا نقص).'};
+ }
+};
+
+/* ====================== original questions (exactly from the files) ====================== */
+const q4cells=[
+  `${M('١١')} ${slot(M('∉'))} س`+why('أكبر عنصر في س هو ١٠'),
+  `${M('٨')} ${slot(M('∈'))} ع`+why('٨ من عناصر ع'),
+  `عدد أصغر من ١٠ ${slot(M('∈'))} س`+why('الأعداد ١ إلى ٩ كلها في س'),
+  `عدد أكبر من ١٠ ${slot(M('∉'))} ع`+why('أكبر عنصر في ع هو ٨'),
+  `عدد أولي ${slot(M('∈'))} ع`+why('العدد ٢ عدد أولي وموجود في ع'),
+  `عامل للعدد ٣ ${slot(M('∈'))} س`+why('عوامل ٣ هي ١ و٣ وكلاهما في س')];
+const ORIG=[
+ {ch:1,page:28,n:1,skill:'الخطوات الأربع لحل المسألة (البحث عن نمط)',gen:'pattern',...B.pattern({rate:2,start:4,n:6,ctx:'plant'})},
+ {ch:1,page:28,n:2,skill:'التعبير عن المجموعة بطريقة ذكر العناصر',gen:'roster',...B.roster({a:14,b:21,n1:'ص',word:'الخليل',letters:['ا','ل','خ','ي'],n2:'ح'})},
+ {ch:1,page:28,n:3,skill:'تمثيل المجموعات بأشكال ڤن',gen:'vennRep',...B.vennRep({n1:'و',par:'الزوجية',lo:1,hi:12,n2:'ر',f:21})},
+ {ch:1,page:28,n:4,skill:'الانتماء إلى مجموعة (∈ ، ∉)',gen:'member',
+  q:lead(`إذا كانت س = ${S(range(1,10))}، ع = ${S([2,4,6,8])}`)+lead('فاكتب الرمز ∈ أو ∉ في الفراغ لتحصل على عبارة صحيحة فيما يأتي:')+table([q4cells.slice(0,3),q4cells.slice(3,6)]),
+  hint:'الرمز ∈ يعني «ينتمي إلى». اسأل نفسك: هل هذا العنصر من عناصر المجموعة؟ في العبارات الوصفية جرّب أعدادًا تحقق الوصف.'},
+ {ch:1,page:28,n:5,skill:'أنواع المجموعات (منتهية – غير منتهية – خالية)',gen:'types',
+  ...B.types({items:[['م = مجموعة الأعداد الكلية الأكبر من صفر','غير منتهية'],['ل = مجموعة دول مجلس التعاون الخليجي','منتهية'],['ر = مجموعة المربعات التي لها ٣ أضلاع','خالية '+M('∅')]],
+    why:['الأعداد ١، ٢، ٣، … تستمر بلا نهاية','٦ دول: البحرين، السعودية، الكويت، قطر، الإمارات، عُمان','المربع له ٤ أضلاع دائمًا، فلا يوجد أي عنصر']})},
+ {ch:1,page:29,n:6,skill:'الانتماء والمجموعات المحتواة (∈ ، ∉ ، ⊆ ، ⊄)',gen:'subsets',
+  ...B.subsets({sets:{'س':[1,2,5,7,8,11],'ص':[1,2,8],'ع':[1,2,8,10]},items:[[19,'س'],[2,'ص'],[[9],'ع'],[[1,10],'ع'],['ص','س'],['ع','س']]})},
+ {ch:1,page:29,n:7,skill:'تساوي المجموعات (= ، ≠)',gen:'equal',
+  ...B.equal({items:[[S([1,3]),'مجموعة الأعداد الزوجية',false,'١ و٣ عددان فرديان وليسا من الأعداد الزوجية'],
+                     ['مجموعة عوامل العدد ١٦',S([1,2,4,8,16]),true,'عوامل ١٦ هي ١، ٢، ٤، ٨، ١٦ — العناصر نفسها تمامًا']]})},
+ {ch:1,page:29,n:8,skill:'التقاطع والاتحاد',gen:'interUnion',
+  ...B.interUnion({sets:{'س':[2,6,9,3],'ص':[2,3,4,7],'ع':[1,6,5,9]},ops:[['س','∩','ص'],['س','∪','ع'],['ع','∩','ص']]})},
+ {ch:1,page:29,n:9,skill:'الاتحاد والتقاطع من شكل ڤن',gen:'vennRead',...B.vennRead({nR:'ب',nL:'ج',onlyR:[3,5],both:[2,4,9],onlyL:[13,15,7]})},
+ {ch:1,page:29,n:10,skill:'حل مسائل باستخدام أشكال ڤن',gen:'vennProb',...B.vennProb({total:30,a:12,b:15,both:8,ctx:'colors'})},
+ {ch:2,page:60,n:1,skill:'كتابة القوة كحاصل ضرب العامل في نفسه',gen:'powers',...B.powers({list:[[4,3],[2,5],[1,7],[9,2]]})},
+ {ch:2,page:60,n:2,skill:'كتابة حاصل الضرب بالصورة الأسية',gen:'expForm',...B.expForm({g1:[[7,5]],g2:[[3,2],[5,4]]})},
+ {ch:2,page:60,n:3,skill:'إيجاد مربعات الأعداد',gen:'squares',...B.squares({nums:[9,25]})},
+ {ch:2,page:60,n:4,skill:'إيجاد الجذور التربيعية',gen:'roots',...B.roots({nums:[100,64,225,196]})},
+ {ch:2,page:60,n:5,skill:'ترتيب العمليات',gen:'order',...B.order({e1:{a:17,b:2,c:6,d:3,e:3,f:4},e2:{g:15,h:2,i:6,j:6}})},
+ {ch:2,page:null,n:null,label:'تقويم ٢',extra:true,skill:'حل المسألة بالتخمين والتحقق',gen:'backward',...B.backward({m:7,k:5,op:'+',x:4,wording:'orig'})}
+];
+
+/* ====================== similar-question generators ====================== */
+const GEN={
+ pattern:()=>B.pattern({rate:rnd(2,5),start:rnd(3,10),n:rnd(4,7),ctx:pick(['plant','tree','save','books'])}),
+ roster:()=>{const a=rnd(10,40),b=a+rnd(5,8);
+   const W=pick([['المحرق',['ا','ل','م','ح','ر','ق']],['البحرين',['ا','ل','ب','ح','ر','ي','ن']],['مدرسة',['م','د','ر','س','ة']],
+     ['الرياضيات',['ا','ل','ر','ي','ض','ت']],['سلسلة',['س','ل','ة']],['ممتاز',['م','ت','ا','ز']],['حديقة',['ح','د','ي','ق','ة']],['المنامة',['ا','ل','م','ن','ة']]]);
+   const nm=pick([['ك','ل'],['م','ن'],['أ','ب'],['ف','ق']]);
+   return B.roster({a,b,n1:nm[0],word:W[0],letters:W[1],n2:nm[1]})},
+ vennRep:()=>{const par=pick(['الزوجية','الفردية']),lo=rnd(1,6),hi=lo+rnd(8,11);const nm=pick([['أ','ب'],['ك','ل'],['م','ن']]);
+   return B.vennRep({n1:nm[0],par,lo,hi,n2:nm[1],f:pick([12,15,18,20,27,28,35,16,30])})},
+ member:()=>{const n=rnd(8,12);const U=range(1,n);const kind=pick(['even','odd','m3']);
+   const A=U.filter(x=>kind==='even'?x%2===0:kind==='odd'?x%2===1:x%3===0);
+   const u2=pick(U);
+   const items=shuffle([[n+rnd(1,6),'س'],[u2,'س'],[pick(A),'ع'],[pick(U.filter(x=>!A.includes(x))),'ع'],[n+rnd(1,4),'ع'],[pick(U.filter(x=>x!==u2)),'س']]);
+   return B.member({sets:{'س':U,'ع':A},items})},
+ types:()=>{
+   const fin=['مجموعة أيام الأسبوع','مجموعة أشهر السنة الميلادية','مجموعة محافظات مملكة البحرين','مجموعة الأعداد الكلية الأصغر من ١٠٠','مجموعة حروف كلمة «رياضيات»'];
+   const inf=['مجموعة الأعداد الزوجية','مجموعة الأعداد الكلية الأكبر من ٥٠','مجموعة مضاعفات العدد ٣','مجموعة الأعداد الفردية'];
+   const emp=['مجموعة المثلثات التي لها ٤ أضلاع','مجموعة الأعداد الكلية المحصورة بين ٥ و٦','مجموعة الأشهر التي عدد أيامها ٤٠ يومًا','مجموعة الأعداد الفردية التي تقبل القسمة على ٢'];
+   const W={'منتهية':'يمكن عدّ عناصرها وتنتهي','غير منتهية':'عناصرها تستمر بلا نهاية','خالية':'لا يوجد فيها أي عنصر'};
+   const it=shuffle([[pick(fin),'منتهية'],[pick(inf),'غير منتهية'],[pick(emp),'خالية']]);const nm=['أ','ب','ج'];
+   return B.types({items:it.map((x,i)=>[`${nm[i]} = ${x[0]}`,x[1]==='خالية'?'خالية '+M('∅'):x[1]]),why:it.map(x=>W[x[1]])})},
+ subsets:()=>{const pool=sample(range(1,15),6).sort((a,b)=>a-b);const Pp=sample(pool,3).sort((a,b)=>a-b);
+   const extra=pick(range(1,15).filter(x=>!pool.includes(x)));
+   const Q=[...sample(pool,3),extra].sort((a,b)=>a-b);
+   const notQ=pick(range(1,15).filter(x=>!Q.includes(x)));
+   return B.subsets({sets:{'س':pool,'ص':Pp,'ع':Q},items:[[pick(range(16,25)),'س'],[pick(Pp),'ص'],[[notQ],'ع'],[sample(Q,2).sort((a,b)=>a-b),'ع'],['ص','س'],['ع','س']]})},
+ equal:()=>{
+   const n=pick([12,18,20,10,15,24]),f=factors(n);const full=Math.random()<.5;
+   const shown=full?f:f.filter(x=>x!==pick(f.slice(1,-1)));
+   const lim=pick([6,8,10]);const odd=range(1,lim-1).filter(x=>x%2);const ok2=Math.random()<.5;const s2=ok2?odd:odd.slice(0,-1);
+   return B.equal({items:shuffle([[`مجموعة عوامل العدد ${ar(n)}`,S(shown),full,`عوامل ${ar(n)} هي ${f.map(ar).join('، ')}`],
+                                 [S(s2),`مجموعة الأعداد الفردية الأصغر من ${ar(lim)}`,ok2,`الأعداد الفردية الأصغر من ${ar(lim)} هي ${odd.map(ar).join('، ')}`]])})},
+ interUnion:()=>{let s,p,e;do{s=sample(range(1,12),4);p=sample(range(1,12),4);e=sample(range(1,12),4)}while(!s.some(x=>p.includes(x)));
+   const nm=pick([['أ','ب','ج'],['س','ص','ع'],['ك','ل','م']]);const sets={};sets[nm[0]]=s;sets[nm[1]]=p;sets[nm[2]]=e;
+   return B.interUnion({sets,ops:[[nm[0],'∩',nm[1]],[nm[0],'∪',nm[2]],[nm[2],'∩',nm[1]]]})},
+ vennRead:()=>{const nums=sample(range(1,20),rnd(7,8));const nb=rnd(2,3);const nm=pick([['أ','ب'],['س','ص'],['م','ن'],['ك','ل']]);
+   return B.vennRead({nR:nm[0],nL:nm[1],onlyR:nums.slice(nb,nb+2),both:nums.slice(0,nb),onlyL:nums.slice(nb+2)})},
+ vennProb:()=>{let total,a,b,both;do{total=rnd(24,40);both=rnd(3,9);a=both+rnd(4,12);b=both+rnd(4,12)}while(total-(a+b-both)<2);
+   return B.vennProb({total,a,b,both,ctx:pick(['colors','sport','fruit','books'])})},
+ powers:()=>{const pool=[[2,4],[3,3],[5,2],[2,6],[3,4],[6,2],[10,3],[8,2],[4,2],[5,3],[7,2],[2,3],[6,3],[3,2],[10,2]];
+   const list=sample(pool,3);list.push([1,rnd(4,8)]);return B.powers({list:shuffle(list)})},
+ expForm:()=>{const b1=rnd(2,9),c1=rnd(3,6);let b2=rnd(2,9),b3;do{b3=rnd(2,9)}while(b3===b2);
+   return B.expForm({g1:[[b1,c1]],g2:[[b2,rnd(2,3)],[b3,rnd(2,5)]]})},
+ squares:()=>B.squares({nums:[rnd(4,12),rnd(13,30)]}),
+ roots:()=>B.roots({nums:sample(range(4,15),4).map(x=>x*x)}),
+ order:()=>{let a,b,c,d,e,f;do{a=rnd(8,25);b=rnd(2,5);d=rnd(1,6);c=d+rnd(1,5);e=rnd(2,5);f=rnd(2,6)}while(a+b*(c-d)-e*f<=0||a+b*(c-d)-e*f===a);
+   const h=rnd(2,5),i=rnd(2,7),g=h*i+rnd(1,12),j=rnd(2,7);
+   return B.order({e1:{a,b,c,d,e,f},e2:{g,h,i,j}})},
+ backward:()=>{const op=pick(['+','+','-']);const m=rnd(3,9),x=rnd(2,12);let k=rnd(2,15);if(op==='-'&&k>=x*m)k=rnd(1,x*m-1);
+   return B.backward({m,k,op,x,wording:pick(['orig','alt'])})}
+};
+
+/* ====================== illustrations (inline SVG – work offline) ====================== */
+const IC={n:'#2b3a55',t:'#4fb3a9',c:'#ef8a62',y:'#f3bf4b',s:'#8ec5ea',g:'#6dbb74',p:'#9b8bd6',b:'#3d7cc9',r:'#e5676b',br:'#a8714a',w:'#ffffff'};
+const svgW=(inner,bgc)=>`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="104" r="92" fill="${bgc}"/>${inner}</svg>`;
+const T=(x,y,t,s=24,f=IC.n,w=800)=>`<text x="${x}" y="${y}" font-family="Cairo,Tahoma,sans-serif" font-size="${s}" font-weight="${w}" fill="${f}" text-anchor="middle" dominant-baseline="middle">${t}</text>`;
+const ball=(x,y,r,f,t)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.25}" fill="#fff" opacity=".35"/>${T(x,y+1,t,r*1.05,'#fff')}`;
+const star=(cx,cy,R,f)=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?R*.45:R;p+=`${(cx+rr*Math.cos(a)).toFixed(1)},${(cy+rr*Math.sin(a)).toFixed(1)} `}return `<polygon points="${p}" fill="${f}" stroke="#fff" stroke-width="2"/>`};
+const ruler=x=>`<rect x="${x}" y="40" width="24" height="146" rx="5" fill="${IC.y}"/>${[0,1,2,3,4,5,6].map(i=>`<line x1="${x}" x2="${x+(i%2?9:14)}" y1="${180-i*22}" y2="${180-i*22}" stroke="${IC.n}" stroke-width="3"/>`).join('')}`;
+const ILL={
+ pat_plant:()=>svgW(`${ruler(150)}
+   <path d="M100 150 C100 120 98 100 100 70" stroke="${IC.g}" stroke-width="7" fill="none" stroke-linecap="round"/>
+   <ellipse cx="80" cy="112" rx="22" ry="10" fill="${IC.g}" transform="rotate(-25 80 112)"/><ellipse cx="121" cy="96" rx="22" ry="10" fill="${IC.g}" transform="rotate(25 121 96)"/>
+   <ellipse cx="88" cy="74" rx="16" ry="8" fill="#8fd18f" transform="rotate(-35 88 74)"/>
+   <path d="M100 58 l-9 12 h18z" fill="${IC.c}"/><line x1="100" y1="34" x2="100" y2="58" stroke="${IC.c}" stroke-width="4" stroke-dasharray="4 4"/>
+   <rect x="58" y="146" width="84" height="12" rx="4" fill="#d9663f"/><path d="M64 158 h72 l-9 32 h-54z" fill="${IC.c}"/>`,'#e3f4ea'),
+ pat_tree:()=>svgW(`${ruler(152)}<rect x="88" y="120" width="20" height="62" rx="5" fill="${IC.br}"/>
+   <circle cx="98" cy="88" r="38" fill="${IC.g}"/><circle cx="72" cy="104" r="24" fill="#5aa862"/><circle cx="124" cy="104" r="24" fill="#5aa862"/><circle cx="110" cy="74" r="10" fill="#9ad49a"/>
+   <path d="M98 30 l-9 12 h18z" fill="${IC.c}"/>`,'#e3f4ea'),
+ pat_save:()=>svgW(`<ellipse cx="92" cy="118" rx="58" ry="44" fill="#f4a3b4"/><circle cx="146" cy="112" r="16" fill="#f4a3b4"/><ellipse cx="152" cy="114" rx="7" ry="5" fill="#e07d93"/>
+   <path d="M72 80 l8-18 l12 16z" fill="#e07d93"/><circle cx="122" cy="102" r="4" fill="${IC.n}"/><rect x="80" y="74" width="30" height="6" rx="3" fill="#c95f78"/>
+   <rect x="58" y="152" width="14" height="22" rx="5" fill="#e07d93"/><rect x="108" y="152" width="14" height="22" rx="5" fill="#e07d93"/>
+   <g>${[0,1,2].map(i=>`<ellipse cx="44" cy="${70-i*12}" rx="20" ry="7" fill="${IC.y}" stroke="#d9a21f" stroke-width="2"/>`).join('')}</g>${T(44,42,'د.ب',14,'#a8730a')}`,'#fdeef1'),
+ pat_books:()=>svgW(`<rect x="40" y="38" width="120" height="140" rx="14" fill="#fff" stroke="${IC.s}" stroke-width="4"/>
+   ${star(72,72,18,IC.y)}${star(128,72,18,IC.c)}${star(72,126,18,IC.t)}${star(128,126,18,IC.p)}${star(100,100,14,IC.b)}${star(100,160,12,IC.y)}`,'#fff4dd'),
+ roster:()=>svgW(`${T(32,106,'{',110,IC.b,400)}${T(168,106,'}',110,IC.b,400)}
+   ${ball(72,82,18,IC.c,'١')}${ball(112,74,18,IC.t,'٢')}${ball(140,110,16,IC.p,'٣')}${ball(86,126,18,IC.y,'٤')}${ball(124,146,14,IC.g,'٥')}`,'#e7f0fb'),
+ vennRep:()=>svgW(`<ellipse cx="96" cy="108" rx="66" ry="50" fill="#fff" stroke="${IC.t}" stroke-width="6"/>${T(156,52,'و',34,IC.t,900)}
+   ${T(70,94,'٢',24)}${T(104,88,'٤',24)}${T(132,108,'٦',24)}${T(78,126,'٨',24)}${T(112,130,'١٠',24)}
+   <g transform="rotate(35 150 150)"><rect x="140" y="110" width="18" height="70" rx="4" fill="${IC.y}"/><path d="M140 180 h18 l-9 18z" fill="#f5d9a8"/><path d="M146 192 h6 l-3 6z" fill="${IC.n}"/><rect x="140" y="106" width="18" height="10" fill="${IC.c}"/></g>`,'#e2f4ef'),
+ member:()=>svgW(`<ellipse cx="88" cy="112" rx="62" ry="52" fill="#fff" stroke="${IC.b}" stroke-width="6"/>
+   ${ball(66,98,16,IC.t,'٢')}${ball(104,92,16,IC.t,'٤')}${ball(84,134,16,IC.t,'٦')}${ball(120,126,16,IC.g,'٨')}
+   ${ball(168,62,18,IC.c,'١١')}<circle cx="182" cy="44" r="11" fill="${IC.r}"/>${T(182,45,'✗',14,'#fff')}
+   <circle cx="138" cy="146" r="11" fill="${IC.pen||'#1f8a5b'}"/>${T(138,147,'✓',14,'#fff')}`,'#e7f0fb'),
+ types:()=>svgW(`<rect x="34" y="40" width="66" height="56" rx="12" fill="#fff" stroke="${IC.t}" stroke-width="5"/><circle cx="52" cy="68" r="7" fill="${IC.t}"/><circle cx="67" cy="68" r="7" fill="${IC.t}"/><circle cx="82" cy="68" r="7" fill="${IC.t}"/>
+   ${T(140,70,'∞',64,IC.p,700)}
+   <rect x="64" y="116" width="76" height="60" rx="12" fill="#fff" stroke="${IC.c}" stroke-width="5" stroke-dasharray="8 6"/>${T(102,148,'∅',40,IC.c,700)}`,'#f1edfb'),
+ subsets:()=>svgW(`<circle cx="100" cy="106" r="70" fill="#fff" stroke="${IC.b}" stroke-width="6"/><circle cx="84" cy="116" r="34" fill="#fde3d6" stroke="${IC.c}" stroke-width="5"/>
+   ${T(150,50,'س',30,IC.b,900)}${T(84,116,'ص',28,IC.c,900)}${T(140,118,'⊆',34,IC.n,700)}`,'#e7f0fb'),
+ equal:()=>svgW(`<path d="M100 60 v110" stroke="${IC.n}" stroke-width="7" stroke-linecap="round"/><path d="M76 176 h48" stroke="${IC.n}" stroke-width="9" stroke-linecap="round"/>
+   <path d="M38 72 h124" stroke="${IC.n}" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="58" r="10" fill="${IC.y}"/>
+   <path d="M46 72 l-16 40 h32z M154 72 l-16 40 h32z" fill="none" stroke="${IC.n}" stroke-width="3"/>
+   <path d="M24 112 h44 a22 12 0 0 1 -44 0z" fill="${IC.t}"/><path d="M132 112 h44 a22 12 0 0 1 -44 0z" fill="${IC.c}"/>
+   ${T(46,100,'{ }',22,IC.t)}${T(154,100,'{ }',22,IC.c)}${T(100,30,'=',36,IC.n)}`,'#fff4dd'),
+ interUnion:()=>svgW(`<defs><clipPath id="ciu"><circle cx="78" cy="106" r="50"/></clipPath></defs>
+   <circle cx="78" cy="106" r="50" fill="#d8e8fa" stroke="${IC.b}" stroke-width="5"/><circle cx="122" cy="106" r="50" fill="#fde3d6" stroke="${IC.c}" stroke-width="5" fill-opacity=".8"/>
+   <circle cx="122" cy="106" r="50" fill="${IC.p}" clip-path="url(#ciu)" opacity=".85"/>${T(100,107,'∩',30,'#fff')}${T(100,176,'∪',30,IC.n)}`,'#f1edfb'),
+ vennRead:()=>svgW(`<circle cx="78" cy="96" r="46" fill="#e2f4ef" stroke="${IC.g}" stroke-width="5"/><circle cx="118" cy="96" r="46" fill="#e1ecfa" stroke="${IC.b}" stroke-width="5" fill-opacity=".8"/>
+   ${T(64,96,'١٣',18)}${T(98,96,'٤',18)}${T(134,96,'٣',18)}
+   <circle cx="132" cy="136" r="26" fill="rgba(255,255,255,.5)" stroke="${IC.n}" stroke-width="7"/><path d="M150 155 l26 26" stroke="${IC.n}" stroke-width="11" stroke-linecap="round"/>`,'#fff4dd'),
+ vp_colors:()=>svgW(`<path d="M76 114 q-6 30 14 66 M126 112 q10 34 -10 68" stroke="${IC.n}" stroke-width="2.5" fill="none"/>
+   <ellipse cx="74" cy="78" rx="34" ry="40" fill="${IC.b}"/><ellipse cx="62" cy="62" rx="9" ry="13" fill="#fff" opacity=".35"/><path d="M70 117 h8 l-4 7z" fill="${IC.b}"/>
+   <ellipse cx="128" cy="76" rx="34" ry="40" fill="${IC.r}"/><ellipse cx="116" cy="60" rx="9" ry="13" fill="#fff" opacity=".35"/><path d="M124 115 h8 l-4 7z" fill="${IC.r}"/>`,'#eef3fb'),
+ vp_sport:()=>svgW(`<circle cx="74" cy="110" r="44" fill="#fff" stroke="${IC.n}" stroke-width="5"/><polygon points="74,92 91,104 85,124 63,124 57,104" fill="${IC.n}"/>
+   <path d="M74 92 v-26 M91 104 l24-8 M85 124 l14 20 M63 124 l-14 20 M57 104 l-24-8" stroke="${IC.n}" stroke-width="3"/>
+   <circle cx="138" cy="84" r="36" fill="#f08a3c"/><path d="M102 84 h72 M138 48 v72 M112 58 q26 26 0 52 M164 58 q-26 26 0 52" stroke="${IC.n}" stroke-width="3" fill="none"/>`,'#e3f4ea'),
+ vp_fruit:()=>svgW(`<path d="M70 70 q4-20 18-24" stroke="${IC.br}" stroke-width="5" fill="none"/><ellipse cx="92" cy="54" rx="14" ry="7" fill="${IC.g}" transform="rotate(-20 92 54)"/>
+   <path d="M70 78 c-34-14-50 30-34 58 c12 22 26 28 34 20 c8 8 22 2 34-20 c16-28 0-72-34-58z" fill="${IC.r}"/>
+   <path d="M118 150 c34 4 58-24 56-62 c-2-6-10-4-10 2 c-2 30-22 48-48 48 c-8 0-8 12 2 12z" fill="${IC.y}" stroke="#d9a21f" stroke-width="3"/>`,'#fff1e8'),
+ vp_books:()=>svgW(`<rect x="40" y="58" width="58" height="110" rx="6" fill="${IC.b}"/><rect x="48" y="66" width="42" height="94" rx="3" fill="#cfe1f6"/>${T(69,112,'قصص',15,IC.n)}
+   <rect x="106" y="70" width="58" height="98" rx="6" fill="${IC.t}"/><rect x="114" y="78" width="42" height="34" rx="3" fill="#fff"/><circle cx="135" cy="138" r="14" fill="${IC.y}"/>`,'#e7f0fb'),
+ powers:()=>svgW(`<g stroke="${IC.n}" stroke-width="2.5" stroke-linejoin="round">
+   <path d="M50 80 l50-26 l50 26 l-50 26z" fill="#cfe1f6"/><path d="M50 80 v66 l50 26 v-66z" fill="${IC.b}"/><path d="M150 80 v66 l-50 26 v-66z" fill="#5f97d8"/>
+   <path d="M66.7 71.3 l50 26 M83.3 62.7 l50 26 M133.3 71.3 l-50 26 M116.7 62.7 l-50 26" fill="none"/>
+   <path d="M50 102 l50 26 M50 124 l50 26 M66.7 88.7 v66 M83.3 97.3 v66 M150 102 l-50 26 M150 124 l-50 26 M133.3 88.7 v66 M116.7 97.3 v66" fill="none"/></g>
+   ${T(40,44,'٣',30,IC.c,900)}`,'#e7f0fb'),
+ expForm:()=>svgW(`${[0,1,2,3,4].map(i=>`<rect x="${22+i*32}" y="44" width="28" height="34" rx="7" fill="${IC.t}"/>${T(36+i*32,62,'٧',20,'#fff')}`).join('')}
+   <path d="M100 88 v34" stroke="${IC.c}" stroke-width="6" stroke-linecap="round"/><path d="M88 114 l12 14 l12-14" fill="none" stroke="${IC.c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+   <rect x="58" y="134" width="84" height="54" rx="14" fill="#fff" stroke="${IC.t}" stroke-width="4"/>${T(108,164,'٧',38,IC.n,900)}${T(82,148,'٥',22,IC.c,900)}`,'#e2f4ef'),
+ squares:()=>svgW(`${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${52+c*32}" y="${52+r*32}" width="30" height="30" rx="4" fill="${(r+c)%2?'#9fd3c9':IC.t}"/>`).join('')).join('')}
+   <path d="M52 160 h94" stroke="${IC.c}" stroke-width="4"/>${T(99,176,'٣',22,IC.c,900)}<path d="M160 52 v94" stroke="${IC.c}" stroke-width="4"/>${T(174,99,'٣',22,IC.c,900)}
+   ${T(99,36,'٣ × ٣ = ٩',18,IC.n)}`,'#e2f4ef'),
+ roots:()=>svgW(`<rect x="44" y="70" width="96" height="96" rx="10" fill="#d8e8fa" stroke="${IC.b}" stroke-width="5"/>${T(92,120,'٦٤',34,IC.n,900)}
+   ${T(158,118,'؟',34,IC.c,900)}<path d="M150 70 v96" stroke="${IC.c}" stroke-width="4" stroke-dasharray="6 5"/>
+   <path d="M60 46 h70 l14 -10 l8 4" fill="none" stroke="${IC.p}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,'#f1edfb'),
+ order:()=>svgW(`<rect x="126" y="140" width="50" height="40" rx="6" fill="${IC.t}"/><rect x="88" y="108" width="50" height="72" rx="6" fill="${IC.b}"/>
+   <rect x="50" y="76" width="50" height="104" rx="6" fill="${IC.p}"/><rect x="14" y="44" width="50" height="136" rx="6" fill="${IC.c}"/>
+   ${T(39,62,'( )',20,'#fff')}${T(75,96,'أُس',17,'#fff')}${T(113,126,'×÷',20,'#fff')}${T(151,158,'+−',20,'#fff')}
+   <path d="M39 44 v-22" stroke="${IC.n}" stroke-width="3"/><path d="M39 22 l20 6 l-20 6z" fill="${IC.y}"/>`,'#fff4dd'),
+ backward:()=>svgW(`<ellipse cx="100" cy="70" rx="72" ry="44" fill="#fff" stroke="${IC.p}" stroke-width="4"/><circle cx="62" cy="126" r="9" fill="#fff" stroke="${IC.p}" stroke-width="4"/><circle cx="48" cy="146" r="5" fill="${IC.p}"/>
+   ${T(146,70,'٢',26,IC.n)}${T(100,70,'٥',26,IC.n)}${T(54,70,'٤',26,IC.n)}
+   <path d="M136 92 l20 -16 M136 76 l20 16" stroke="${IC.r}" stroke-width="4" stroke-linecap="round"/><path d="M90 92 l20 -16 M90 76 l20 16" stroke="${IC.r}" stroke-width="4" stroke-linecap="round"/>
+   <circle cx="132" cy="150" r="30" fill="#1f8a5b"/><path d="M118 150 l10 10 l18 -20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+   ${T(80,178,'؟',30,IC.c,900)}`,'#f1edfb')
+};
+const ILL_OF={pattern:'pat_plant',vennProb:'vp_colors'};
+const illFor=(o,c)=>(ILL[c.ill||ILL_OF[o.gen]||o.gen]||ILL.roster)();
+
+/* ====================== state & UI ====================== */
+const MSG=['🔥 ممتاز!','💪 ركز وفكر!','🧠 استخدم مهاراتك!','👏 أحسنت!','🚀 جاهز للتحدي التالي؟','🎯 هل تستطيع حلها قبل إظهار الحل؟','💡 فكر فيها مرة أخرى!'];
+let mode=1,list=[],idx=0,cur=null,similar=false,simCount=0,hintOn=false,solOn=false;
+const $=id=>document.getElementById(id);
+$('ct1').textContent=ar(ORIG.filter(o=>o.ch===1).length)+' أسئلة';
+$('ct2').textContent=ar(ORIG.filter(o=>o.ch===2).length)+' أسئلة';
+$('ct3').textContent=ar(ORIG.length)+' سؤالًا';
+$('art1').innerHTML=ILL.interUnion();$('art2').innerHTML=ILL.powers();$('art3').innerHTML=ILL.order();
+$('heroA').innerHTML=ILL.roster();$('heroB').innerHTML=ILL.squares();
+
+function setColor(c){document.documentElement.style.setProperty('--acc',`var(--c${c})`);document.documentElement.style.setProperty('--accs',`var(--c${c}s)`)}
+function startMode(m){mode=m;list=ORIG.filter(o=>m===3||o.ch===m);idx=0;setColor(m);$('bRand').style.display=m===3?'flex':'none';show('quiz');loadOriginal(true)}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id))}
+function goHome(){show('home');stopTimer();if(typeof qStop==='function')qStop()}
+function loadOriginal(first){similar=false;simCount=0;cur=list[idx];if(mode===3)setColor(cur.ch);render();if(!first)toast()}
+
+function render(){
+  hintOn=false;solOn=false;const o=list[idx];
+  if(similar){
+    $('srcChips').innerHTML=`<span class="chip train">🔄 تدريب إضافي</span>`;
+    $('qnum').textContent='🔄 سؤال مشابه'+(simCount>1?' ('+ar(simCount)+')':'');
+    $('simTag').innerHTML='<span class="simtag">💡 هذا السؤال مشابه للمهارة السابقة.</span>';
+  }else{
+    const chName=mode===3?(o.ch===1?'الفصل الأول':'الفصل الثاني'):(o.ch===1?'مراجعة الفصل الأول':'مراجعة الفصل الثاني');
+    $('srcChips').innerHTML=`<span class="chip src">📚 ${chName}</span>`+(o.extra?`<span class="chip">🖼️ سؤال إضافي (الصورة المرفقة)</span>`:`<span class="chip">📄 الصفحة ${ar(o.page)}</span>`);
+    $('qnum').textContent=o.extra?`📝 ${o.label}`:`📝 السؤال ${ORD[o.n-1]}`;
+    $('simTag').innerHTML='';
+  }
+  $('skill').textContent=o.skill;
+  $('ill').innerHTML=illFor(o,cur);
+  const qt=$('qtext');qt.classList.remove('revealed');qt.innerHTML=cur.q;
+  $('hint').innerHTML='💡 '+cur.hint;$('hint').classList.remove('show');
+  $('bSol').innerHTML='👁️ إظهار الحل';$('bSol').classList.remove('hide');
+  $('bSim').innerHTML=similar?'🔄 سؤال مشابه آخر':'🔄 سؤال مشابه';
+  $('bBack').style.display=similar?'flex':'none';
+  $('prog').textContent=`${ar(idx+1)} / ${ar(list.length)}`;
+  $('bPrev').disabled=idx===0;$('bNext').disabled=idx===list.length-1;
+  $('cardScroll').scrollTop=0;fit();
+  const card=$('card');card.style.animation='none';card.offsetHeight;card.style.animation='fade .35s ease';
+}
+/* shrink the question text until it fits inside the card – no scrolling on the laptop screen */
+function fit(){
+  const sc=$('cardScroll'),qt=$('qtext');let k=1.3;qt.style.setProperty('--k',k);
+  while((sc.scrollHeight>sc.clientHeight+1||sc.scrollWidth>sc.clientWidth+1)&&k>0.5){k-=0.03;qt.style.setProperty('--k',k)}
+}
+function toggleHint(){hintOn=!hintOn;$('hint').classList.toggle('show',hintOn)}
+function toggleSol(){
+  solOn=!solOn;const qt=$('qtext');
+  if(solOn){
+    qt.querySelectorAll('.sa').forEach((el,i)=>el.style.animationDelay=(Math.min(i,24)*0.12)+'s');
+    qt.classList.add('revealed');$('bSol').innerHTML='🙈 إخفاء الحل';$('bSol').classList.add('hide');
+    hintOn=false;$('hint').classList.remove('show');
+  }else{qt.classList.remove('revealed');$('bSol').innerHTML='👁️ إظهار الحل';$('bSol').classList.remove('hide')}
+}
+function makeSimilar(){const o=list[idx];let g,t=0;do{g=GEN[o.gen]();t++}while(t<20&&(g.q===o.q||(similar&&g.q===cur.q)));cur=g;similar=true;simCount++;render()}
+function backToOriginal(){loadOriginal(false)}
+function nav(d){const n=idx+d;if(n<0||n>=list.length)return;idx=n;loadOriginal(false)}
+function randomQ(){if(list.length<2)return;let n;do{n=Math.floor(Math.random()*list.length)}while(n===idx);idx=n;loadOriginal(false)}
+let tt;function toast(){const t=$('toast');t.textContent=pick(MSG);t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800)}
+
+/* timer */
+let total=120,left=120,tick=null;
+const fmt=s=>ar(Math.floor(s/60))+':'+ar(String(s%60).padStart(2,'0'));
+function drawTimer(){$('tv').textContent=fmt(left);const T=$('timer');T.classList.toggle('warn',left<=15&&left>0);T.classList.toggle('end',left===0)}
+function toggleTimer(){if(tick){stopTimer()}else{if(left===0)left=total;tick=setInterval(()=>{if(left>0){left--;drawTimer()}if(left===0){stopTimer();drawTimer()}},1000);$('tplay').textContent='⏸️'}}
+function stopTimer(){clearInterval(tick);tick=null;$('tplay').textContent='▶️'}
+function resetTimer(){stopTimer();left=total;drawTimer()}
+function adjTimer(d){total=Math.max(30,Math.min(600,total+d));if(!tick)left=total;else left=Math.max(0,left+d);drawTimer()}
+drawTimer();
+
+function openHow(){$('how').classList.add('show')}
+function closeHow(){$('how').classList.remove('show')}
+function toggleFS(){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen()}
+
+/* scale the 1366×768 laptop canvas to fill any screen */
+function scaleStage(){const s=Math.min(innerWidth/1366,innerHeight/768);$('stage').style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',scaleStage);scaleStage();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if($('quiz').classList.contains('active'))fit()});
+
+
+/* ====================== QUICK CHALLENGE (12 multiple-choice questions) ====================== */
+const CLASSES=['١ع١','١ع٣','١ع٨','١ع١١'];
+ILL.quick=()=>svgW(`<circle cx="100" cy="112" r="62" fill="#fff" stroke="${IC.c}" stroke-width="8"/><rect x="88" y="34" width="24" height="16" rx="4" fill="${IC.c}"/>
+  <path d="M148 64 l12-12" stroke="${IC.c}" stroke-width="8" stroke-linecap="round"/>
+  <path d="M108 70 l-28 48 h22 l-8 40 l32-52 h-22z" fill="${IC.y}" stroke="#d9a21f" stroke-width="3" stroke-linejoin="round"/>`,'#fff1e8');
+
+/* build one MCQ: correct answer + distractors (duplicates removed) */
+function mk(ch,skill,q,correct,ds,ex){
+  const seen=new Set([correct]);const d=[];
+  ds.forEach(x=>{if(x!=null&&!seen.has(x)&&d.length<3){seen.add(x);d.push(x)}});
+  if(d.length<2)return null;
+  const opts=shuffle([correct,...d]);return {ch,skill,q,opts,a:opts.indexOf(correct),ex:ex||''};
+}
+const num=v=>ar(v);
+const pos=a=>a.filter(v=>Number.isInteger(v)&&v>=0);
+const mul=(b,e)=>Array(e).fill(ar(b)).join(' × ');
+const QK1={
+ pattern(){const s=rnd(2,9),r=rnd(2,5),n=rnd(3,7),plant=Math.random()<.5,u=plant?' سم':' د.ب';
+   const q=plant?`ينمو نبات ${ar(r)} سم كل أسبوع، وكان طوله ${ar(s)} سم في البداية. كم يصبح طوله بعد ${ar(n)} أسابيع؟`
+                :`يدّخر خالد ${ar(r)} د.ب كل أسبوع، وكان معه ${ar(s)} د.ب في البداية. كم يصبح معه بعد ${ar(n)} أسابيع؟`;
+   return mk(1,'الخطوات الأربع لحل المسألة (البحث عن نمط)',q,ar(s+n*r)+u,shuffle([n*r,s+(n-1)*r,s+(n+1)*r,s*n]).map(v=>ar(v)+u),
+     M(`${ar(s)} + ${ar(n)} × ${ar(r)} = ${ar(s+n*r)}`))},
+ roster(){const a=rnd(5,30),b=a+rnd(4,6);
+   return mk(1,'التعبير عن المجموعة بطريقة ذكر العناصر',`مجموعة الأعداد الكلية المحصورة بين العددين ${ar(a)} و${ar(b)} هي:`,
+     S(range(a+1,b-1)),shuffle([S(range(a,b)),S(range(a,b-1)),S(range(a+1,b))]),
+     `«المحصورة بين» لا تشمل العددين ${ar(a)} و${ar(b)}، فنبدأ من ${ar(a+1)} وننتهي عند ${ar(b-1)}.`)},
+ member(){const A=sample(pick([range(1,6).map(x=>2*x),range(0,5).map(x=>2*x+1),[3,6,9,12],range(1,6)]),4).sort((x,y)=>x-y);
+   const ins=sample(A,2),out=sample(range(1,15).filter(x=>!A.includes(x)),2);
+   const tr=pick([M(`${ar(ins[0])} ∈ س`),M(`${ar(out[0])} ∉ س`)]);
+   return mk(1,'الانتماء إلى مجموعة (∈ ، ∉)',`إذا كانت س = ${S(A)}، فأي العبارات الآتية <b>صحيحة</b>؟`,tr,
+     shuffle([M(`${ar(ins[0])} ∉ س`),M(`${ar(out[0])} ∈ س`),M(`${ar(ins[1])} ∉ س`),M(`${ar(out[1])} ∈ س`)]),
+     `العدد ${ar(ins[0])} من عناصر س، لذلك ${M(`${ar(ins[0])} ∈ س`)}. والعدد ${ar(out[0])} ليس من عناصرها، لذلك ${M(`${ar(out[0])} ∉ س`)}.`)},
+ types(){const L=[['مجموعة أيام الأسبوع','منتهية'],['مجموعة دول مجلس التعاون الخليجي','منتهية'],['مجموعة الأعداد الكلية الأصغر من ٥٠','منتهية'],['مجموعة محافظات مملكة البحرين','منتهية'],
+     ['مجموعة الأعداد الكلية الأكبر من صفر','غير منتهية'],['مجموعة الأعداد الزوجية','غير منتهية'],['مجموعة مضاعفات العدد ٥','غير منتهية'],
+     ['مجموعة المربعات التي لها ٣ أضلاع','خالية'],['مجموعة الأعداد الكلية المحصورة بين ٧ و٨','خالية'],['مجموعة الأشهر التي عدد أيامها ٤٠ يومًا','خالية']];
+   const W={'منتهية':'يمكن عدّ عناصرها وتنتهي، فهي مجموعة منتهية.','غير منتهية':'عناصرها تستمر بلا نهاية، فهي مجموعة غير منتهية.','خالية':'لا يوجد فيها أي عنصر، فهي مجموعة خالية ∅.'};
+   const [d,t]=pick(L);return mk(1,'أنواع المجموعات (منتهية – غير منتهية – خالية)',`«${d}» هي مجموعة:`,t,['منتهية','غير منتهية','خالية'],W[t])},
+ factors(){const n=pick([12,15,16,18,20,21,24,28,30]),f=factors(n);
+   return mk(1,'عوامل العدد (تمثيل المجموعات)',`مجموعة عوامل العدد ${ar(n)} هي:`,S(f),
+     shuffle([S(f.slice(1)),S(f.slice(0,-1)),S([1,2,3,4].map(k=>n*k)),S(f.filter((x,i)=>i!==Math.floor(f.length/2)))]),
+     `عوامل ${ar(n)} هي الأعداد التي تقسمه دون باقٍ، ومنها ١ والعدد ${ar(n)} نفسه.`)},
+ subsets(){const A=sample(range(1,12),5).sort((x,y)=>x-y),out=range(1,14).filter(x=>!A.includes(x));
+   const c=sample(A,2).sort((x,y)=>x-y);
+   const ds=[0,1,2].map(()=>[pick(A),pick(out)].sort((x,y)=>x-y)).map(S).concat([S(sample(out,2).sort((x,y)=>x-y))]);
+   return mk(1,'المجموعات المحتواة (⊆)',`إذا كانت أ = ${S(A)}، فأي المجموعات الآتية <b>محتواة</b> في أ؟`,S(c),ds,
+     `المجموعة المحتواة في أ تكون كل عناصرها من عناصر أ. العددان ${ar(c[0])} و${ar(c[1])} كلاهما في أ.`)},
+ inter(){let s,p,c;do{s=sample(range(1,12),4);p=sample(range(1,12),4);c=s.filter(x=>p.includes(x))}while(c.length<1||c.length>2);
+   const u=[...new Set([...s,...p])],extra=pick(u.filter(x=>!c.includes(x)));
+   return mk(1,'التقاطع (∩)',`إذا كانت س = ${S(s)}، ص = ${S(p)}، فإن ${M('س ∩ ص =')}`,SS(c),shuffle([SS(u),SS(s),SS([...c,extra])]),
+     `التقاطع هو العناصر <b>المشتركة</b> الموجودة في س و ص معًا فقط.`)},
+ union(){let s,p,c;do{s=sample(range(1,12),3);p=sample(range(1,12),3);c=s.filter(x=>p.includes(x))}while(c.length!==1);
+   const u=[...new Set([...s,...p])];
+   return mk(1,'الاتحاد (∪)',`إذا كانت س = ${S(s)}، ص = ${S(p)}، فإن ${M('س ∪ ص =')}`,SS(u),shuffle([SS(c),SS(u.filter(x=>x!==pick(u))),SS(p)]),
+     `الاتحاد هو <b>كل</b> عناصر س و ص معًا، والعنصر المشترك ${ar(c[0])} يُكتب مرة واحدة.`)},
+ vennProb(){let t,a,b,both,none;do{t=rnd(24,40);both=rnd(3,8);a=both+rnd(4,10);b=both+rnd(4,10);none=t-(a+b-both)}while(none<2);
+   return mk(1,'حل مسائل باستخدام أشكال ڤن',`في صف فيه ${ar(t)} طالبًا، يمارس ${ar(a)} منهم كرة القدم، و${ar(b)} يمارسون كرة السلة، و${ar(both)} يمارسون اللعبتين معًا. كم طالبًا لا يمارس أيًّا من اللعبتين؟`,
+     ar(none),pos([t-a-b,none+both,t-a,none-1,none+2]).map(ar))}
+};
+const QK2={
+ powers(){const [b,e]=pick([[2,3],[2,4],[2,5],[3,2],[3,3],[3,4],[4,2],[4,3],[5,2],[5,3],[6,2],[7,2],[10,3],[9,2],[1,6]]);
+   return mk(2,'القوى وإيجاد قيمتها',`قيمة ${M(P(b,e))} تساوي:`,ar(b**e),shuffle(pos([b*e,e**b,b+e,b**(e-1)])).map(ar),
+     `الأس ${ar(e)} يعني ضرب ${ar(b)} في نفسه ${ar(e)} مرات: ${M(`${P(b,e)} = ${mul(b,e)} = ${ar(b**e)}`)}`)},
+ expForm(){if(Math.random()<.5){let b=rnd(2,9),c=rnd(3,6);if(b===c)c++;const pr=mul(b,c);
+     return mk(2,'كتابة حاصل الضرب بالصورة الأسية',`الصورة الأسية لـ ${M(pr)} هي:`,M(P(b,c)),[M(P(c,b)),M(`${ar(b)} × ${ar(c)}`),ar(b*c)],
+       `العدد ${ar(b)} مكرر ${ar(c)} مرات، فالأساس ${ar(b)} والأس ${ar(c)}.`)}
+   let b1=rnd(2,5),b2;do{b2=rnd(2,9)}while(b2===b1);let c1=rnd(2,3),c2;do{c2=rnd(2,4)}while(c2===c1);
+   const pr=[...Array(c1).fill(ar(b1)),...Array(c2).fill(ar(b2))].join(' × ');
+   const t=c=>c===2?'مرتين':ar(c)+' مرات';
+   return mk(2,'كتابة حاصل الضرب بالصورة الأسية',`الصورة الأسية لـ ${M(pr)} هي:`,M(`${P(b1,c1)} × ${P(b2,c2)}`),
+     [M(`${P(b1,c2)} × ${P(b2,c1)}`),M(`${P(c1,b1)} × ${P(c2,b2)}`),M(P(b1+b2,c1+c2))],
+     `العدد ${ar(b1)} مكرر ${t(c1)}، والعدد ${ar(b2)} مكرر ${t(c2)}.`)},
+ squares(){const n=rnd(3,15);return mk(2,'إيجاد مربعات الأعداد',`مربع العدد ${ar(n)} يساوي:`,ar(n*n),shuffle([2*n,n*(n+1),(n-1)*(n-1)]).map(ar),
+     `مربع العدد هو ضربه في نفسه: ${M(`${ar(n)} × ${ar(n)} = ${ar(n*n)}`)}`)},
+ roots(){const r=rnd(4,15);return mk(2,'إيجاد الجذور التربيعية',`قيمة ${R(r*r)} تساوي:`,ar(r),shuffle(pos([r+1,r-1,2*r,r*r/2])).map(ar),
+     `نبحث عن عدد إذا ضربناه في نفسه أعطى ${ar(r*r)}: ${M(`${ar(r)} × ${ar(r)} = ${ar(r*r)}`)}`)},
+ order(){const f=rnd(1,3);let e,c,ds,ex;
+   if(f===1){const a=rnd(5,20),b=rnd(2,6),cc=rnd(2,6),d=rnd(1,a);e=`${ar(a)} + ${ar(b)} × ${ar(cc)} − ${ar(d)}`;c=a+b*cc-d;ds=[(a+b)*cc-d,a+b*(cc-d),a+b+cc-d];
+     ex=`الضرب أولًا: ${M(`${ar(b)} × ${ar(cc)} = ${ar(b*cc)}`)}، ثم بالترتيب: ${M(`${ar(a)} + ${ar(b*cc)} − ${ar(d)} = ${ar(c)}`)}`}
+   else if(f===2){const b=rnd(2,5),cc=rnd(2,6),j=rnd(2,6),a=b*cc+rnd(1,12);e=`${ar(a)} − ${ar(b)} × ${ar(cc)} + ${P(j,2)}`;c=a-b*cc+j*j;ds=[(a-b)*cc+j*j,a-b*cc+2*j,a-b*cc+j];
+     ex=`الأسس أولًا: ${M(`${P(j,2)} = ${ar(j*j)}`)}، ثم الضرب: ${M(`${ar(b)} × ${ar(cc)} = ${ar(b*cc)}`)}، ثم: ${M(`${ar(a)} − ${ar(b*cc)} + ${ar(j*j)} = ${ar(c)}`)}`}
+   else{const a=rnd(5,20),b=rnd(2,5),d=rnd(1,5),cc=d+rnd(1,5);e=`${ar(a)} + ${ar(b)} (${ar(cc)} − ${ar(d)})`;c=a+b*(cc-d);ds=[(a+b)*(cc-d),a+b*cc-d,a+b+cc-d];
+     ex=`الأقواس أولًا: ${M(`${ar(cc)} − ${ar(d)} = ${ar(cc-d)}`)}، ثم الضرب: ${M(`${ar(b)} × ${ar(cc-d)} = ${ar(b*(cc-d))}`)}، ثم: ${M(`${ar(a)} + ${ar(b*(cc-d))} = ${ar(c)}`)}`}
+   return mk(2,'ترتيب العمليات',`قيمة العبارة ${M(e)} تساوي:`,ar(c),shuffle(pos(ds)).map(ar),ex)},
+ guess(){const m=rnd(3,9),x=rnd(2,12),k=rnd(2,15),r=m*x+k;
+   return mk(2,'حل المسألة بالتخمين والتحقق',`ضُرب عدد ما في العدد ${ar(m)}، ثم أضيف ${ar(k)} إلى الناتج، فكان الناتج النهائي ${ar(r)}، فما العدد؟`,
+     ar(x),shuffle(pos([x+1,x-1,x+2,r-k])).filter(v=>v>0).map(ar),
+     `نخمّن ونتحقق: ${M(`${ar(x)} × ${ar(m)} + ${ar(k)} = ${ar(m*x)} + ${ar(k)} = ${ar(r)}`)} ✔️`)}
+};
+function gen(f){let q=null,t=0;while(!q&&t<40){q=f();t++}return q}
+/* extra skills needed to cover the review sheet questions */
+QK1.equal=()=>{const A=sample(range(1,15),3).sort((x,y)=>x-y),out=range(1,15).filter(x=>!A.includes(x));
+  return mk(1,'تساوي المجموعات (= ، ≠)',`أي المجموعات الآتية <b>تساوي</b> المجموعة ${S(A)}؟`,S([A[2],A[0],A[1]]),
+    shuffle([S([A[0],A[1]]),S([...A,pick(out)].sort((x,y)=>x-y)),S([A[0],A[1],pick(out)].sort((x,y)=>x-y))]),
+    'المجموعتان متساويتان إذا كان لهما العناصر نفسها تمامًا (لا زيادة ولا نقص)، ولا يهم ترتيب العناصر.')};
+QK1.vennRead=()=>{const nums=sample(range(1,20),7),both=nums.slice(0,2),onlyR=nums.slice(2,4),onlyL=nums.slice(4);
+  const A=[...onlyR,...both],B=[...both,...onlyL],U=[...A,...onlyL],inter=Math.random()<.5;
+  const fig=`<span style="display:inline-block;width:250px;vertical-align:middle;margin-right:14px">${vennSVG('ب','ج',onlyR,both,onlyL)}</span>`;
+  return mk(1,'الاتحاد والتقاطع من شكل ڤن',`من شكل ڤن المجاور، ${M(inter?'ب ∩ ج =':'ب ∪ ج =')} ${fig}`,
+    SS(inter?both:U),shuffle(inter?[SS(U),SS(A),SS(onlyR)]:[SS(both),SS(A),SS(B)]),
+    inter?`${M('ب ∩ ج')} هو الأعداد في الجزء <b>المشترك</b> بين الدائرتين فقط.`:`${M('ب ∪ ج')} هو <b>كل</b> الأعداد داخل الدائرتين معًا.`)};
+QK1.interUnion=()=>(Math.random()<.5?QK1.inter:QK1.union)();
+/* 10 questions, one per review-sheet question (without the Venn word problem and the four-steps problem) */
+let QN=10;try{const v=parseInt(localStorage.getItem('exam1_quick_count'));if(v>=1&&v<=40)QN=v}catch(e){}
+const POOL1=['roster','factors','member','types','subsets','equal','interUnion','vennRead'];
+const POOL2=['powers','expForm','squares','roots','order','guess'];
+/* n questions: half from each chapter; skills repeat (with new numbers) only when n is larger than the skill list */
+function takeN(pool,k){let r=[];while(r.length<k)r=r.concat(shuffle(pool));return r.slice(0,k)}
+function buildQuick(n){
+  n=n||QN;const n1=Math.ceil(n/2),n2=n-n1;
+  const L=shuffle([...takeN(POOL1,n1).map(k=>gen(QK1[k])),...takeN(POOL2,n2).map(k=>gen(QK2[k]))]);
+  for(let i=1;i<L.length;i++)if(L[i].skill===L[i-1].skill){const j=L.findIndex((x,t)=>t>i&&x.skill!==L[i].skill&&(t+1>=L.length||L[t+1].skill!==L[i-1].skill));if(j>0)[L[i],L[j]]=[L[j],L[i]]}
+  return L;
+}
+
+/* ---------- storage (kept on this computer, with in-memory fallback) ---------- */
+const MEM={};
+function ld(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?(MEM[k]??d):v}catch(e){return MEM[k]??d}}
+function sv(k,v){MEM[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const HKEY='exam1_quick_students_v1', SKEY='exam1_quick_groups_v2', RKEY='exam1_rosters_v1';
+/* the teacher's class lists – filled in here, and editable from «📋 قوائم الطلاب» */
+const ROSTER_DEFAULT=Object.fromEntries(CLASSES.map(c=>[c,Array.from({length:30},(_,i)=>'طالب '+ar(i+1))]));
+const GICON=['🦅','🦁','🐬','🐯','🦊','🐺','🐼','🦉','🐎','🦈'];
+const better=(a,b)=>a.g!==b.g?b.g-a.g:a.t-b.t; // grade desc, then faster first
+function getRoster(c){const r=ld(RKEY,{});return (r[c]&&r[c].length?r[c]:ROSTER_DEFAULT[c])||[]}
+function setRoster(c,L){const r=ld(RKEY,{});r[c]=L;sv(RKEY,r)}
+function boardOf(c){return ((ld(HKEY,{})[c])||[]).slice().sort(better)}
+function recordStudent(c,entry){
+  const h=ld(HKEY,{});const L=h[c]||[];const i=L.findIndex(e=>e.n===entry.n);
+  if(i<0)L.push(entry);else if(better(entry,L[i])<0)L[i]=entry;
+  h[c]=L;sv(HKEY,h);return boardOf(c).findIndex(e=>e.n===entry.n)+1;
+}
+function getSess(c){return ld(SKEY,{})[c]||null}
+function setSess(c,s){const a=ld(SKEY,{});if(s)a[c]=s;else delete a[c];sv(SKEY,a)}
+function shortNames(L){
+  const W=L.map(n=>n.split(' ')),base=w=>(['السيد','سيد'].includes(w[0])||w[1]==='بن'||w[1]==='المرتضى'?3:2);
+  const k=W.map(w=>Math.min(w.length,base(w)));const cut=i=>W[i].slice(0,k[i]).join(' ');
+  for(let t=0;t<4;t++){const c={};L.forEach((_,i)=>{const x=cut(i);(c[x]=c[x]||[]).push(i)});
+    let ch=false;Object.values(c).forEach(ix=>{if(ix.length>1)ix.forEach(i=>{if(k[i]<W[i].length){k[i]++;ch=true}})});if(!ch)break}
+  const o={};L.forEach((n,i)=>o[n]=cut(i));return o;
+}
+const shortOf=(c,n)=>shortNames(getRoster(c))[n]||n;
+const gName=i=>`${GICON[i%GICON.length]} المجموعة ${ar(i+1)}`;
+function rankedGroups(s){return s.groups.map((g,i)=>({...g,i})).filter(g=>g.r).sort((a,b)=>better(a.r,b.r))}
+
+/* ---------- setup ---------- */
+let qDur=300,isTrial=false,QT=300,curCls=null,qMode='g',pickedName=null,selGroup=null,nGroups=6,isGroup=false,curGroupIdx=-1,
+    stName='',stMembers=[],QS=[],qi=0,qAns=[],qLeft=0,qTick=null,qT0=0,qBusy=false,bdCls=CLASSES[0],bdKind='g',rsCls=CLASSES[0];
+const tLabel=s=>s%60?fmt(s)+' دقيقة':(s===60?'دقيقة واحدة':s===120?'دقيقتان':ar(s/60)+' دقائق');
+const fmtG=g=>ar(String(g)).replace('.','٫');
+function drawQT(){drawQN();$('qtLbl').textContent=fmt(QT);$('qsTime').textContent=tLabel(QT);$('ct4').textContent='⏱️ '+tLabel(QT)}
+function adjQT(d){QT=Math.max(60,Math.min(900,QT+d));drawQT()}
+const cntQs=n=>n===1?'سؤال واحد':n===2?'سؤالان':n<=10?ar(n)+' أسئلة':ar(n)+' سؤالًا';
+function drawQN(){$('qnIn').value=ar(QN);$('qsCount').textContent=cntQs(QN)}
+function setQN(v){v=parseInt(String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)));if(!(v>=1))v=QN;QN=Math.max(1,Math.min(40,v));
+  try{localStorage.setItem('exam1_quick_count',QN)}catch(e){}drawQN()}
+function adjQN(d){setQN(QN+d)}
+function openQuick(){qStop();stopTimer();drawQT();renderSetup();show('qsetup')}
+function pickCls(c){curCls=c;pickedName=null;selGroup=null;const s=getSess(c);if(s)nGroups=s.groups.length;renderSetup()}
+function setMode(m){qMode=m;renderSetup()}
+function renderSetup(){
+  $('classBtns').innerHTML=CLASSES.map(c=>`<button class="clsb${c===curCls?' on':''}" onclick="pickCls('${c}')">${c}<small>${getRoster(c).length?ar(getRoster(c).length)+' طالبًا':'بدون أسماء'}</small></button>`).join('');
+  $('modeI').classList.toggle('on',qMode==='i');$('modeG').classList.toggle('on',qMode==='g');
+  const P=$('qsPanel'),F=$('qsFoot');
+  if(!curCls){P.innerHTML='<div class="qs-empty">👆 اختر الصف أولًا</div>';F.innerHTML='';return}
+  const R=getRoster(curCls);
+  if(!R.length){P.innerHTML=`<div class="qs-empty">📋 لم تُضف أسماء طلاب الصف ${curCls} بعد<br><button class="cb b-new" style="height:60px;margin-top:14px" onclick="openRoster('${curCls}')">📋 أضف أسماء الطلاب</button></div>`;F.innerHTML='';return}
+  if(qMode==='i'){
+    const best={};boardOf(curCls).forEach(e=>best[e.n]=e.g);
+    P.innerHTML=`<div class="qs-sub">👤 اختر اسمك:</div><div class="names">${R.map((n,i)=>`<button class="nmb${n===pickedName?' on':''}" onclick="pickName(${i})">${n}${best[n]!=null?`<small>✔ ${fmtG(best[n])}</small>`:''}</button>`).join('')}</div>`;
+    F.innerHTML=`<div class="qs-pick">${pickedName?'👤 '+pickedName:'لم يُختر اسم بعد'}</div><button class="cb b-go" ${pickedName?'':'disabled'} onclick="quickBegin()">🚀 ابدأ التحدي</button>`;
+  }else{
+    const s=getSess(curCls),SN=shortNames(R),AB=absentOf(curCls),PR=R.filter(n=>!AB.includes(n));
+    const stale=s&&s.groups.some(g=>!g.r&&g.m.some(n=>AB.includes(n)));
+    const ctr=`<div class="gctl"><span>عدد المجموعات</span><button onclick="adjN(-1)">−</button><b>${ar(nGroups)}</b><button onclick="adjN(1)">+</button>
+      <button class="cb b-rand2" onclick="divide()">🎲 ${s?'تقسيم عشوائي جديد':'قسّم الصف عشوائيًا'}</button>
+      <button class="cb b-abs${AB.length?' on':''}" onclick="openAbs()">🚫 الغياب${AB.length?`: ${ar(AB.length)}`:''}</button>
+      <span class="gnote">${ar(PR.length)} حاضرًا ← ${ar(nGroups)} مجموعات (${PR.length%nGroups?ar(Math.floor(PR.length/nGroups))+' أو '+ar(Math.ceil(PR.length/nGroups)):ar(PR.length/nGroups)} في كل مجموعة)</span></div>
+      ${stale?'<div class="gwarn">⚠️ يوجد طالب غائب داخل إحدى المجموعات التي لم تلعب. اضغط «تقسيم عشوائي جديد» لإعادة التوزيع بدونه.</div>':''}`;
+    if(!s){P.innerHTML=ctr+'<div class="qs-empty" style="margin-top:40px">🎲 اضغط «قسّم الصف عشوائيًا» لتوزيع الطلاب على المجموعات</div>';F.innerHTML='';return}
+    const next=s.groups.findIndex(g=>!g.r);const cur=selGroup!=null?selGroup:next;
+    P.innerHTML=ctr+`<div class="groups g${Math.min(s.groups.length,10)}">${s.groups.map((g,i)=>`<button class="gcard${i===cur?' cur':''}${g.r?' done':''}" onclick="selGroup=${i};renderSetup()">
+      <div class="gh"><span>${gName(i)}</span><em>${g.r?`✅ ${fmtG(g.r.g)} من ٢٠`:i===cur?'▶️ الدور الآن':'⏳ لم تلعب'}</em></div>
+      <div class="gm">${g.m.map(n=>AB.includes(n)?`<s>${SN[n]||n}</s>`:(SN[n]||n)).join('، ')}</div></button>`).join('')}</div>`;
+    F.innerHTML=cur>=0?`<div class="qs-pick">الدور على: <b>${gName(cur)}</b></div><button class="cb b-go" onclick="quickBegin()">▶️ ابدأ دور ${gName(cur).split(' ').slice(1).join(' ')}</button>`
+      :`<div class="qs-pick">🎉 لعبت جميع المجموعات</div><button class="cb b-go" onclick="openBoard('${curCls}','g')">🏆 ترتيب المجموعات</button>`;
+  }
+}
+const AKEY='exam1_absent_v1';
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function absentOf(c){const a=ld(AKEY,{})[c];return a&&a.d===today()?a.n:[]}
+function setAbsent(c,L){const a=ld(AKEY,{});a[c]={d:today(),n:L};sv(AKEY,a)}
+function openAbs(){drawAbs();$('absM').classList.add('show')}
+function drawAbs(){
+  const R=getRoster(curCls),AB=absentOf(curCls);
+  $('absT').textContent=`🚫 غياب الصف ${curCls} اليوم`;
+  $('absG').innerHTML=R.map((n,i)=>`<button class="ab${AB.includes(n)?' off':''}" onclick="togAbs(${i})">${AB.includes(n)?'🚫 ':''}${n}</button>`).join('');
+  $('absC').textContent=`الحاضرون: ${ar(R.length-AB.length)} • الغائبون: ${ar(AB.length)}`;
+}
+function togAbs(i){const n=getRoster(curCls)[i];let AB=absentOf(curCls);AB=AB.includes(n)?AB.filter(x=>x!==n):[...AB,n];setAbsent(curCls,AB);drawAbs()}
+function clearAbs(){setAbsent(curCls,[]);drawAbs()}
+function closeAbs(){$('absM').classList.remove('show');const R=getRoster(curCls).length-absentOf(curCls).length;nGroups=Math.max(2,Math.min(nGroups,R||2));renderSetup()}
+function pickName(i){pickedName=getRoster(curCls)[i];renderSetup()}
+function adjN(d){const R=getRoster(curCls).filter(n=>!absentOf(curCls).includes(n)).length;nGroups=Math.max(2,Math.min(10,Math.min(R||10,nGroups+d)));renderSetup()}
+function askOK(msg,yes){$('ckMsg').textContent=msg;$('ckYes').onclick=()=>{$('ck').classList.remove('show');yes()};$('ck').classList.add('show')}
+function divide(force){
+  const s=getSess(curCls);
+  if(!force&&s&&s.groups.some(g=>g.r)){askOK('سيُلغى التقسيم الحالي ونتائج مجموعاته. هل تريد تقسيمًا جديدًا؟',()=>divide(true));return}
+  const AB=absentOf(curCls),R=shuffle(getRoster(curCls).filter(n=>!AB.includes(n))),G=Array.from({length:nGroups},()=>[]);
+  R.forEach((n,i)=>G[i%nGroups].push(n));
+  setSess(curCls,{sid:Date.now(),groups:G.map(m=>({m,r:null}))});selGroup=null;renderSetup();
+}
+function trialRun(){
+  isTrial=true;isGroup=false;stName='جولة تجريبية';stMembers=[];curGroupIdx=-1;
+  startRun(buildQuick().slice(0,3),60,'🧪 جولة تجريبية • لا تُحسب في لوحة الشرف');
+}
+function quickBegin(){
+  if(!curCls)return;isTrial=false;
+  if(qMode==='i'){if(!pickedName)return;isGroup=false;stName=pickedName;stMembers=[];curGroupIdx=-1}
+  else{const s=getSess(curCls);if(!s)return;const next=s.groups.findIndex(g=>!g.r);const k=selGroup!=null?selGroup:next;if(k<0)return;
+    isGroup=true;curGroupIdx=k;stName=gName(k);stMembers=s.groups[k].m}
+  startRun(buildQuick(),QT,isGroup?`${stName} • ${curCls}`:`👤 ${stName} • ${curCls}`);
+}
+function drawSide(){
+  if(isTrial){$('qpSide').innerHTML='';return}
+  if(isGroup){$('qpSide').innerHTML=`<div class="si">${GICON[curGroupIdx%GICON.length]}</div><div class="sg">${stName.split(' ').slice(1).join(' ')}</div><div class="sc">الصف ${curCls} • ${ar(stMembers.length)} أعضاء</div>
+    <div class="sl">${stMembers.map((n,i)=>`<div class="sm"><b>${ar(i+1)}</b><span>${n}</span></div>`).join('')}</div>`}
+  else $('qpSide').innerHTML=`<div class="si">👤</div><div class="sg" style="font-size:21px">${stName}</div><div class="sc">الصف ${curCls}</div>`;
+}
+function startRun(qs,dur,who){
+  QS=qs;qDur=dur;qi=0;qAns=Array(QS.length).fill(null);qLeft=dur;qT0=Date.now();qBusy=false;fbOn=false;
+  $('qpWho').textContent=who;drawSide();document.querySelectorAll('.confetti').forEach(x=>x.remove());
+  $('qpDots').innerHTML=QS.map(()=>'<i></i>').join('');
+  show('qplay');drawQ();drawQTimer();
+  clearInterval(qTick);qTick=setInterval(()=>{if(fbOn)return;qLeft--;drawQTimer();if(qLeft<=0)finishQuick(true)},1000);
+}
+function qStop(){clearInterval(qTick);qTick=null}
+function drawQTimer(){
+  $('qpTv').textContent=fmt(Math.max(0,qLeft));
+  const w=qLeft<=15;$('qpT').classList.toggle('warn',w);$('qpBar').classList.toggle('warn',w);
+  $('qpBar').firstElementChild.style.width=(Math.max(0,qLeft)/qDur*100)+'%';
+}
+function drawQ(){
+  const q=QS[qi];
+  $('qpProg').textContent=`${ar(qi+1)} / ${ar(QS.length)}`;
+  [...$('qpDots').children].forEach((d,i)=>d.className=i<qi?'done':i===qi?'now':'');
+  $('qpNum').textContent=`السؤال ${ar(qi+1)}`;
+  const ofb=$('qpFb');if(ofb)ofb.remove();
+  $('qpQ').innerHTML=q.q;
+  $('qpOpts').innerHTML=q.opts.map((o,j)=>`<button class="opt" onclick="choose(${j})"><span class="ol">${LBL[j]}</span><span>${o}</span></button>`).join('');
+  $('qpOpts').style.gridTemplateColumns=q.opts.length===3?'1fr 1fr 1fr':'1fr 1fr';
+  $('qpOpts').classList.add('nohover');
+  const box=$('qpInner');let k=1;box.style.setProperty('--qk',k);
+  while(box.scrollHeight>box.clientHeight+1&&k>.55){k-=.04;box.style.setProperty('--qk',k)}
+  box.style.animation='none';box.offsetHeight;box.style.animation='fade .3s ease';
+}
+document.addEventListener('mousemove',()=>{const o=$('qpOpts');if(o)o.classList.remove('nohover')});
+let fbOn=false;
+const OKW=['✅ إجابة صحيحة!','✅ ممتاز! إجابة صحيحة','✅ أحسنت! إجابة صحيحة','✅ رائع! إجابة صحيحة'];
+function choose(j){
+  if(qBusy||fbOn||!$('qplay').classList.contains('active'))return;
+  const q=QS[qi],btns=[...$('qpOpts').children];if(!btns[j])return;
+  qAns[qi]=j;fbOn=true;const ok=j===q.a,P=isGroup;
+  btns.forEach((b,i)=>{b.disabled=true;b.classList.add(i===q.a?'right':i===j?'wrong':'dim')});
+  const last=qi===QS.length-1;
+  const verdict=ok?pick(OKW).replace('أحسنت',P?'أحسنتم':'أحسنت'):'❌ إجابة غير صحيحة';
+  const fb=document.createElement('div');fb.className='qfb '+(ok?'ok':'bad');fb.id='qpFb';
+  fb.innerHTML=`<div class="qfb-t"><div class="qfb-v">${verdict}</div>
+    ${ok?'':`<div class="qfb-a">الإجابة الصحيحة: <span>${q.opts[q.a]}</span></div>`}
+    <div class="qfb-e">💡 ${q.ex}</div>
+    ${ok?'':`<div class="qfb-n">${P?'لا بأس، تعلّموا من الخطأ وركّزوا في السؤال القادم 💪':'لا بأس، تعلّم من الخطأ وركّز في السؤال القادم 💪'}</div>`}</div>
+    <button class="cb qfb-next" onclick="qNext()">${last?'🏁 عرض النتيجة':'التالي ⬅️'}</button>`;
+  $('qpInner').appendChild(fb);
+  const box=$('qpInner');let k=parseFloat(box.style.getPropertyValue('--qk'))||1;
+  while(box.scrollHeight>box.clientHeight+1&&k>.5){k-=.04;box.style.setProperty('--qk',k)}
+}
+function qNext(){
+  if(!fbOn||!$('qplay').classList.contains('active'))return;
+  fbOn=false;if(qi<QS.length-1){qi++;drawQ()}else finishQuick(false);
+}
+
+/* ---------- result ---------- */
+function feedback(g){
+  if(isGroup){const who='يا أبطال '+stName.split(' ').slice(1).join(' ');
+    if(g>=19)return['🌟 ممتاز جدًا '+who+'!','أداء رائع يدل على فهم عميق لمهارات الفصلين وتعاون مميز بينكم. استمروا على هذا المستوى، فأنتم جاهزون للامتحان!'];
+    if(g>=16)return['👏 أحسنتم '+who+'!','مستواكم ممتاز، وبقيت أخطاء بسيطة. راجعوها معًا وستصلون بإذن الله إلى الدرجة الكاملة.'];
+    if(g>=13)return['👍 جيد جدًا '+who,'لديكم أساس جيد في معظم المهارات. راجعوا المهارات المذكورة أدناه لترفعوا درجتكم قبل الامتحان.'];
+    if(g>=10)return['💪 جيد '+who,'أنتم في الطريق الصحيح، وتحتاجون إلى مراجعة بعض المهارات. تعاونوا على المهارات أدناه وحاولوا مرة أخرى.'];
+    return['🌱 لا بأس '+who,'هذا التحدي فرصة لتعرفوا ما تحتاجون إليه قبل الامتحان. راجعوا المهارات أدناه مع معلمكم ثم حاولوا مرة أخرى، وستلاحظون الفرق بأنفسكم.'];}
+  const w=stName.split(' '),who='يا '+(['السيد','سيد'].includes(w[0])?w.slice(0,2).join(' '):w[0]);
+  if(g>=19)return['🌟 ممتاز جدًا '+who+'!','أداء رائع يدل على فهم عميق لمهارات الفصلين. استمر على هذا المستوى، فأنت جاهز للامتحان!'];
+  if(g>=16)return['👏 أحسنت '+who+'!','مستواك ممتاز، وبقيت أخطاء بسيطة. راجعها جيدًا وستصل بإذن الله إلى الدرجة الكاملة.'];
+  if(g>=13)return['👍 جيد جدًا '+who,'لديك أساس جيد في معظم المهارات. راجع المهارات المذكورة أدناه لترفع درجتك قبل الامتحان.'];
+  if(g>=10)return['💪 جيد '+who,'أنت في الطريق الصحيح، وتحتاج إلى مراجعة بعض المهارات. ركّز على المهارات أدناه وحاول مرة أخرى.'];
+  return['🌱 لا بأس '+who,'هذا التحدي فرصة لتعرف ما تحتاج إليه قبل الامتحان. راجع المهارات أدناه مع معلمك ثم حاول مرة أخرى، وستلاحظ الفرق بنفسك.'];
+}
+const cntQ=n=>n===1?'سؤال واحد':n===2?'سؤالين':n<=10?ar(n)+' أسئلة':ar(n)+' سؤالًا';
+function finishQuick(timeout){
+  if(!$('qplay').classList.contains('active'))return;
+  qStop();
+  const used=Math.max(0,qDur-Math.max(0,qLeft));
+  const correct=QS.filter((q,i)=>qAns[i]===q.a).length, answered=qAns.filter(a=>a!=null).length;
+  const g=Math.round(correct/QS.length*20*2)/2, res={g,c:correct,q:QS.length,t:used,d:Date.now()};
+  let rank='—',more=false;
+  if(isTrial){}
+  else if(isGroup){const s=getSess(curCls);const G=s.groups[curGroupIdx];if(!G.r||better(res,G.r)<0)G.r=res;setSess(curCls,s);
+    rank=rankedGroups(s).findIndex(x=>x.i===curGroupIdx)+1;more=s.groups.some(x=>!x.r);selGroup=null}
+  else rank=recordStudent(curCls,{n:stName,...res});
+  const P=isGroup;
+  const color=g>=16?'#2f9c7a':g>=10?'#3d7cc9':'#ef8a62';
+  $('rG').textContent=fmtG(g);
+  const ring=$('rRing');ring.style.stroke=color;ring.style.transition='none';ring.setAttribute('stroke-dasharray','0 541');
+  setTimeout(()=>{ring.style.transition='stroke-dasharray 1.2s ease';ring.setAttribute('stroke-dasharray',`${(540.4*g/20).toFixed(1)} 541`)},80);
+  const st=Math.round(g/4);$('rStars').innerHTML=[0,1,2,3,4].map(i=>`<span class="${i<st?'':'off'}">⭐</span>`).join('');
+  const [title,msg]=isTrial?['🧪 انتهت الجولة التجريبية',`هكذا يعمل التحدي: تختارون الإجابة، فيظهر لكم مباشرة هل هي صحيحة أم لا، مع الإجابة الصحيحة وطريقة الحل المختصرة، ثم تضغطون «التالي». وفي النهاية تظهر الدرجة من ٢٠ مع مراجعة كل الإجابات. التحدي الحقيقي فيه ${cntQs(QN)}. أنتم الآن جاهزون! 🚀`]:feedback(g);
+  $('rTitle').textContent=title;
+  $('rExam').innerHTML=isTrial?`📝 في التحدي الحقيقي تُحسب الدرجة من ٢٠ بنفس الطريقة (هنا ${ar(QS.length)} أسئلة فقط للتجربة)`:P?`📝 لو كان هذا امتحانكم لحصل كل واحد منكم على <b>${fmtG(g)}</b> من ٢٠`:`📝 لو كان هذا امتحانك لحصلت على <b>${fmtG(g)}</b> من ٢٠`;
+  $('rStats').innerHTML=`<div>✔️ إجابات صحيحة<b>${ar(correct)} من ${ar(QS.length)}</b></div><div>⏱️ الوقت<b>${fmt(used)}</b></div>
+    <div>🏫 الصف<b>${isTrial?'تجربة':curCls}</b></div><div>🏅 ${P?'ترتيبكم بين المجموعات':'ترتيبك في الصف'}<b>${isTrial?'لا يُحسب':ar(rank)}</b></div>`;
+  $('rMsg').innerHTML=msg+(timeout&&answered<QS.length?`<br><span style="color:#c0582f">⏰ انتهى الوقت قبل ${P?'أن تجيبوا':'أن تجيب'} عن ${cntQ(QS.length-answered)}، وتُحسب الأسئلة غير المجابة خاطئة.</span>`:'');
+  const weak=[...new Set(QS.filter((q,i)=>qAns[i]!==q.a).map(q=>q.skill))];
+  $('rSkills').className='r-skills'+(weak.length?'':' allgood');
+  $('rSkills').innerHTML=weak.length?'📌 مهارات تحتاج مراجعة: '+weak.map(s=>`<span>${s}</span>`).join(''):`<span>✅ ${P?'أتقنتم':'أتقنت'} جميع المهارات في هذا التحدي</span>`;
+  $('rH3').textContent=P?'📋 مراجعة إجاباتكم':'📋 مراجعة إجاباتك';
+  $('rList').innerHTML=QS.map((q,i)=>{const a=qAns[i],ok=a===q.a;
+    return `<div class="rvw ${ok?'ok':'bad'}"><span class="rn">${ar(i+1)}</span><div class="rq">${q.q}<div class="ra">
+      <span class="y">${ok?'✔️':'✖️'} ${P?'إجابتكم':'إجابتك'}: ${a==null?'لم تُجب':q.opts[a]}</span>${ok?'':`<span class="c">✅ الإجابة الصحيحة: ${q.opts[q.a]}</span>`}</div></div></div>`}).join('');
+  $('rList').scrollTop=0;
+  $('rMem').textContent=P?'👥 أعضاء المجموعة: '+stMembers.map(n=>shortOf(curCls,n)).join('، '):'';
+  $('rCtl').innerHTML=isTrial?`<button class="cb b-new" onclick="openQuick()">🚀 ابدأ التحدي الحقيقي</button><button class="cb b-board" onclick="trialRun()">🧪 جولة تجريبية أخرى</button>`:P
+    ?(more?`<button class="cb b-new" onclick="openQuick()">➡️ دور المجموعة التالية</button>`:`<button class="cb b-new" onclick="openBoard('${curCls}','g')">🏁 النتيجة النهائية للمجموعات</button>`)+
+      `<button class="cb b-board" onclick="openBoard('${curCls}','g')">🏆 ترتيب المجموعات</button>`
+    :`<button class="cb b-new" onclick="pickedName=null;openQuick()">👤 طالب جديد</button><button class="cb b-board" onclick="openBoard('${curCls}','i')">🏆 لوحة الشرف</button>`;
+  show('qresult');
+  if(g>=16&&!isTrial)confetti();
+}
+function confetti(){
+  const st=$('stage'),E=['🎉','⭐','✨','🎊','🏆'];
+  for(let i=0;i<36;i++){const s=document.createElement('span');s.className='confetti';s.textContent=pick(E);
+    s.style.left=rnd(0,1340)+'px';s.style.animationDuration=(2+Math.random()*2)+'s';s.style.animationDelay=(Math.random()*.8)+'s';
+    st.appendChild(s);setTimeout(()=>s.remove(),5000)}
+}
+
+/* ---------- honor boards ---------- */
+function openBoard(c,kind){qStop();if(!c){if($('qsetup').classList.contains('active'))$('qsFoot').innerHTML='<div class="qs-pick" style="color:#c0582f">⚠️ اختر الصف أولًا لعرض لوحة شرفه</div>';return}bdCls=c;if(kind)bdKind=kind;drawBoard();show('qboard')}
+function drawBoard(){
+  $('bdTitle').textContent=`🏆 لوحة شرف الصف ${bdCls}`;
+  $('bdTabs').innerHTML=`<span class="kind"><button class="${bdKind==='g'?'on':''}" onclick="bdKind='g';drawBoard()">👥 المجموعات</button><button class="${bdKind==='i'?'on':''}" onclick="bdKind='i';drawBoard()">👤 الطلاب</button></span>`;
+  let L=[];
+  if(bdKind==='i')L=boardOf(bdCls).map(e=>({n:e.n,m:'',...e}));
+  else{const s=getSess(bdCls);if(s){const SN=shortNames(getRoster(bdCls));L=rankedGroups(s).map(x=>({n:gName(x.i),m:x.m.map(n=>SN[n]||n).join('، '),...x.r}))}
+    var waiting=s?s.groups.map((g,i)=>({...g,i})).filter(g=>!g.r):[]}
+  if(!L.length){$('bdBody').innerHTML=`<div class="bd-empty">🏆 ${bdKind==='g'?`لم تلعب أي مجموعة من الصف ${bdCls} بعد`:`لا يوجد طلاب في لوحة شرف الصف ${bdCls} بعد`}<br>${bdKind==='g'?'قسّموا الصف إلى مجموعات من شاشة التحدي السريع وابدؤوا اللعب!':'كن أول من يدخل اللوحة!'}</div>`;return}
+  const pod=[[1,'p2','🥈'],[0,'p1','🥇'],[2,'p3','🥉']].filter(([i])=>L[i]).map(([i,c,m])=>`<div class="pod ${c}"><div class="md">${m}</div><div class="nm">${L[i].n}</div>${L[i].m?`<div class="mm">${L[i].m}</div>`:''}<div class="gr">${fmtG(L[i].g)} <small>من ٢٠</small></div></div>`).join('');
+  const rows=L.map((e,i)=>`<tr><td>${i<3?['🥇','🥈','🥉'][i]:ar(i+1)}</td><td>${e.n}${e.m?`<div class="bmm">${e.m}</div>`:''}</td><td>${fmtG(e.g)} من ٢٠</td><td>${ar(e.c)} من ${ar(e.q||QN)}</td><td>${fmt(e.t)}</td></tr>`).join('')+
+    (bdKind==='g'&&waiting.length?waiting.map(g=>`<tr class="wait"><td>⏳</td><td>${gName(g.i)}<div class="bmm">${g.m.map(n=>shortOf(bdCls,n)).join('، ')}</div></td><td colspan="3">لم تلعب بعد</td></tr>`).join(''):'');
+  $('bdBody').innerHTML=`<div class="podium">${pod}</div><table class="bd"><tr><th>الترتيب</th><th>${bdKind==='g'?'المجموعة':'الطالب'}</th><th>الدرجة</th><th>الإجابات الصحيحة</th><th>الوقت</th></tr>${rows}</table>`;
+}
+function clearBoard(){
+  if(bdKind==='g')askOK(`هل تريد مسح مجموعات الصف ${bdCls} ونتائجها؟`,()=>{setSess(bdCls,null);drawBoard()});
+  else askOK(`هل تريد مسح جميع أسماء لوحة شرف طلاب الصف ${bdCls}؟`,()=>{const h=ld(HKEY,{});delete h[bdCls];sv(HKEY,h);drawBoard()});
+}
+
+/* ---------- class lists editor ---------- */
+function openRoster(c){if(c)rsCls=c;drawRoster();$('roster').classList.add('show')}
+function drawRoster(){
+  $('rsTabs').innerHTML=CLASSES.map(c=>`<button class="tab${c===rsCls?' on':''}" onclick="saveRosterText();rsCls='${c}';drawRoster()">${c}<small>(${ar(getRoster(c).length)})</small></button>`).join('');
+  $('rsText').value=getRoster(rsCls).join('\n');rsCount();
+}
+function rsLines(){return [...new Set($('rsText').value.split(/\n|،|,/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean))]}
+function rsCount(){$('rsCnt').textContent=`${ar(rsLines().length)} طالبًا`}
+function saveRosterText(){setRoster(rsCls,rsLines())}
+function closeRoster(save){if(save)saveRosterText();$('roster').classList.remove('show');if($('qsetup').classList.contains('active'))renderSetup()}
+$('art4').innerHTML=ILL.quick();$('qsIll').innerHTML=ILL.quick();drawQT();
+
+document.addEventListener('keydown',e=>{
+  if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
+  if($('absM').classList.contains('show')){if(e.key==='Escape')closeAbs();return}
+  if($('ck').classList.contains('show')){if(e.key==='Escape')$('ck').classList.remove('show');return}
+  if($('roster').classList.contains('show')){if(e.key==='Escape')closeRoster(false);return}
+  if($('qplay').classList.contains('active')){if(fbOn&&(e.key==='Enter'||e.key===' '||e.key==='ArrowLeft')){e.preventDefault();qNext();return}const m={'1':0,'2':1,'3':2,'4':3,'١':0,'٢':1,'٣':2,'٤':3}[e.key];if(m!=null)choose(m);return}
+  if($('how').classList.contains('show')){if(e.key==='Escape')closeHow();return}
+  const k=e.key.toLowerCase();
+  if(k==='f'||k==='ب'){toggleFS();return}
+  if(!$('quiz').classList.contains('active'))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){nav(1);e.preventDefault()}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){nav(-1);e.preventDefault()}
+  else if(e.key===' '||e.key==='Enter'){toggleSol();e.preventDefault()}
+  else if(k==='h'||k==='ا')toggleHint();
+  else if(k==='s'||k==='س')makeSimilar();
+  else if(k==='t'||k==='ف')toggleTimer();
+  else if(e.key==='Escape'&&!document.fullscreenElement)goHome();
+});
+</script>
+</body>
+</html>
